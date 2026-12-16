@@ -30,7 +30,7 @@ resource "aws_rds_cluster_instance" "writer" {
   cluster_identifier         = aws_rds_cluster.this[0].id
   engine                     = aws_rds_cluster.this[0].engine
   engine_version             = aws_rds_cluster.this[0].engine_version
-  instance_class             = var.instance_class
+  instance_class             = local.instance_class
   db_subnet_group_name       = aws_db_subnet_group.this.name
   db_parameter_group_name    = aws_db_parameter_group.this.name
   availability_zone          = local.availability_zones[0]
@@ -46,7 +46,7 @@ resource "aws_rds_cluster_instance" "reader" {
   cluster_identifier         = aws_rds_cluster.this[0].id
   engine                     = aws_rds_cluster.this[0].engine
   engine_version             = aws_rds_cluster.this[0].engine_version
-  instance_class             = var.instance_class
+  instance_class             = local.instance_class
   db_subnet_group_name       = aws_db_subnet_group.this.name
   db_parameter_group_name    = aws_db_parameter_group.this.name
   availability_zone          = local.availability_zones[1]

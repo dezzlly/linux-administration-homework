@@ -30,7 +30,7 @@ run "rds_postgres" {
     error_message = "RDS must create one instance and no Aurora resources."
   }
   assert {
-    condition     = aws_db_instance.this[0].engine == "postgres" && aws_db_instance.this[0].port == 5432 && aws_db_instance.this[0].storage_encrypted && !aws_db_instance.this[0].publicly_accessible && aws_db_instance.this[0].manage_master_user_password
+    condition     = aws_db_instance.this[0].instance_class == "db.t4g.micro" && aws_db_instance.this[0].engine == "postgres" && aws_db_instance.this[0].port == 5432 && aws_db_instance.this[0].storage_encrypted && !aws_db_instance.this[0].publicly_accessible && aws_db_instance.this[0].manage_master_user_password
     error_message = "RDS must use encrypted private PostgreSQL and managed credentials."
   }
   assert {
@@ -68,7 +68,6 @@ run "aurora_postgres_writer" {
   module { source = "./modules/rds" }
   variables {
     use_aurora         = true
-    instance_class     = "db.t4g.medium"
     parameters         = { max_connections = { value = "250" } }
     cluster_parameters = { log_min_duration_statement = { value = "1000" } }
   }
@@ -77,7 +76,7 @@ run "aurora_postgres_writer" {
     values = { version = "16.9", parameter_group_family = "aurora-postgresql16" }
   }
   assert {
-    condition     = length(aws_db_instance.this) == 0 && length(aws_rds_cluster.this) == 1 && length(aws_rds_cluster_instance.writer) == 1 && length(aws_rds_cluster_instance.reader) == 0 && aws_rds_cluster.this[0].engine == "aurora-postgresql"
+    condition     = length(aws_db_instance.this) == 0 && length(aws_rds_cluster.this) == 1 && length(aws_rds_cluster_instance.writer) == 1 && length(aws_rds_cluster_instance.reader) == 0 && aws_rds_cluster.this[0].engine == "aurora-postgresql" && aws_rds_cluster_instance.writer[0].instance_class == "db.t4g.medium"
     error_message = "Aurora must create a cluster and one initial writer, without RDS."
   }
   assert {

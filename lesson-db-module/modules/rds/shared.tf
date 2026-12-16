@@ -1,4 +1,5 @@
 locals {
+  instance_class     = coalesce(var.instance_class, var.use_aurora ? "db.t4g.medium" : "db.t4g.micro")
   aws_engine         = var.use_aurora ? (var.engine == "postgres" ? "aurora-postgresql" : "aurora-mysql") : var.engine
   port               = var.engine == "postgres" ? 5432 : 3306
   availability_zones = sort(distinct(data.aws_subnet.selected[*].availability_zone))

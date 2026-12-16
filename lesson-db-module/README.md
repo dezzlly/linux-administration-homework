@@ -125,7 +125,7 @@ aws rds describe-orderable-db-instance-options --engine aurora-postgresql --engi
 | `use_aurora` | `bool` | `false` | true — Aurora cluster; false — звичайна RDS instance. |
 | `engine` | `string` | `"postgres"` | Сімейство postgres або mysql. Aurora engine обирається автоматично. |
 | `engine_version` | `string` | `null` | Точна версія AWS; null — поточна default version у регіоні. Для відтворюваності задайте явно. |
-| `instance_class` | `string` | `"db.t4g.micro"` | Клас RDS / кожного Aurora instance. Aurora зазвичай потребує db.t4g.medium або більше. |
+| `instance_class` | `string` | `null` | Автоматично db.t4g.micro для RDS, db.t4g.medium для Aurora; можна задати власний клас. |
 | `multi_az` | `bool` | `false` | RDS: синхронний standby. Aurora: додає reader у відмінній від writer AZ. |
 | `database_name` | `string` | `"appdb"` | Початкова база даних: 1–63 латинські літери/цифри, перший символ — літера. |
 | `master_username` | `string` | `"dbadmin"` | Ім’я адміністратора, 1–16 літер/цифр; не зарезервоване AWS/движком. |
@@ -172,6 +172,21 @@ terraform init -backend=false -lockfile=readonly
 terraform validate
 terraform test
 ```
+
+Каталог `verification/` — додатковий disposable AWS fixture: чотири модулі
+одночасно (RDS PostgreSQL/MySQL та Aurora PostgreSQL/MySQL) у спільній окремій VPC.
+Він має власний state key і явно вимкнені deletion protection та final snapshots.
+Це створює реальні платні DB instances; запускайте лише на час перевірки.
+
+```bash
+terraform -chdir=verification init -backend-config=../backend.hcl -backend-config=key=lesson-db-module/verification.tfstate
+terraform -chdir=verification apply
+terraform -chdir=verification output
+terraform -chdir=verification plan -detailed-exitcode  # очікується exit 0
+terraform -chdir=verification destroy
+```
+
+CI перевіряє fmt, validate та mock tests без AWS credentials і не запускає цей fixture.
 
 Для disposable прикладів захист і final snapshot вимкнено явно. Для production
 спочатку додайте `deletion_protection=false`, застосуйте цю зміну та перевірте

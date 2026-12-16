@@ -3,7 +3,7 @@ resource "aws_db_instance" "this" {
   identifier                      = var.name
   engine                          = local.aws_engine
   engine_version                  = data.aws_rds_engine_version.selected.version
-  instance_class                  = var.instance_class
+  instance_class                  = local.instance_class
   db_name                         = var.database_name
   username                        = var.master_username
   manage_master_user_password     = true

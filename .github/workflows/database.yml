@@ -23,3 +23,5 @@ jobs:
       - run: terraform test -no-color
       - run: terraform -chdir=bootstrap init -input=false -lockfile=readonly
       - run: terraform -chdir=bootstrap validate -no-color
+      - run: terraform -chdir=verification init -backend=false -input=false -lockfile=readonly
+      - run: terraform -chdir=verification validate -no-color

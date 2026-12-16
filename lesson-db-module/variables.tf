@@ -44,11 +44,11 @@ variable "engine_version" {
 
 variable "instance_class" {
   type        = string
-  description = "Клас RDS / кожного Aurora instance. Aurora зазвичай потребує db.t4g.medium або більше."
-  default     = "db.t4g.micro"
+  description = "Клас DB; null обирає db.t4g.micro для RDS або db.t4g.medium для Aurora."
+  default     = null
   validation {
-    condition     = startswith(var.instance_class, "db.")
-    error_message = "Invalid instance_class; див. опис змінної в README."
+    condition     = var.instance_class == null ? true : startswith(var.instance_class, "db.")
+    error_message = "instance_class має починатися з db."
   }
 }
 

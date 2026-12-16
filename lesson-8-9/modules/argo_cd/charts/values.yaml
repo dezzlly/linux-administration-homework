@@ -1,0 +1,10 @@
+applications:
+  - name: django-notes
+    repoURL: https://github.com/dezzlly/lesson-8-9-gitops.git
+    targetRevision: main
+    path: charts/django-app
+    namespace: lesson-8-9
+    releaseName: notes
+repositories:
+  - name: django-gitops
+    url: https://github.com/dezzlly/lesson-8-9-gitops.git

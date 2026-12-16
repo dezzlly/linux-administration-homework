@@ -1,0 +1,17 @@
+server:
+  service:
+    type: ClusterIP
+configs:
+  params:
+    server.insecure: true
+  cm:
+    timeout.reconciliation: 60s
+    timeout.reconciliation.jitter: 15s
+controller:
+  resources:
+    requests: {cpu: 250m, memory: 256Mi}
+    limits: {cpu: "1", memory: 768Mi}
+repoServer:
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: "1", memory: 512Mi}

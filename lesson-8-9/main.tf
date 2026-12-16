@@ -18,18 +18,6 @@ module "vpc" {
   private_subnets    = ["10.89.4.0/24", "10.89.5.0/24", "10.89.6.0/24"]
   availability_zones = ["${var.aws_region}a", "${var.aws_region}b", "${var.aws_region}c"]
 }
-resource "aws_ec2_tag" "public_elb" {
-  for_each    = toset(["0", "1", "2"])
-  resource_id = module.vpc.public_subnet_ids[tonumber(each.key)]
-  key         = "kubernetes.io/role/elb"
-  value       = "1"
-}
-resource "aws_ec2_tag" "private_elb" {
-  for_each    = toset(["0", "1", "2"])
-  resource_id = module.vpc.private_subnet_ids[tonumber(each.key)]
-  key         = "kubernetes.io/role/internal-elb"
-  value       = "1"
-}
 module "ecr" {
   source = "./modules/ecr"
   name   = "${var.cluster_name}-django"

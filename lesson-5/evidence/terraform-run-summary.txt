@@ -1,0 +1,15 @@
+AWS lesson-5 live verification
+Source commit: 0c9fdb89f665f707c5618a761f2fe0351a911c69
+
+08: Plan: 6 to add, 0 to change, 0 to destroy.
+10: Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+13: Plan: 22 to add, 0 to change, 0 to destroy.
+15: Apply complete! Resources: 22 added, 0 changed, 0 destroyed.
+28: No changes. Your infrastructure matches the configuration.
+31: Error: Error acquiring the state lock
+33: No changes. Your infrastructure matches the configuration.
+36: Plan: 0 to add, 0 to change, 28 to destroy.
+38: Plan: 0 to add, 0 to change, 28 to destroy.; Destroy complete! Resources: 28 destroyed.
+
+All live AWS checks passed; see aws-verification.json.
+All 28 managed resources destroyed; deletion verified with AWS APIs.

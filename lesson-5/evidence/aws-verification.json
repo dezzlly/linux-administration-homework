@@ -1,0 +1,71 @@
+{
+  "date_utc": "2026-12-16T11:02:41.275748+00:00",
+  "region": "us-west-2",
+  "source_commit": "0c9fdb89f665f707c5618a761f2fe0351a911c69",
+  "checks": {
+    "bootstrap_plan_only_six_backend_resources": true,
+    "backend_is_s3": true,
+    "full_plan_only_22_network_and_ecr_resources": true,
+    "s3_versioning": true,
+    "s3_private": true,
+    "s3_aes256": true,
+    "s3_https_only": true,
+    "remote_state_encrypted_and_versioned": true,
+    "dynamodb_active_string_lockid": true,
+    "six_subnets_three_azs": true,
+    "private_subnets_no_public_ipv4": true,
+    "public_route_via_igw": true,
+    "private_route_via_nat": true,
+    "nat_available_in_public_subnet": true,
+    "ecr_scan_on_push_immutable_aes256": true,
+    "ecr_own_account_policy": true,
+    "idempotent_plan_exit_0": true,
+    "all_28_managed_resources_in_state": true,
+    "dynamodb_rejects_competing_terraform_plan": true,
+    "lock_released_plan_exit_0": true,
+    "empty_state_after_destroy": true
+  },
+  "cleanup": {
+    "state_migrated_to_local_before_destroy": true,
+    "planned_resource_deletions": 28,
+    "terraform_destroy_success": true,
+    "s3_bucket_deleted": true,
+    "dynamodb_deleted": true,
+    "ecr_deleted": true,
+    "vpc_deleted": true,
+    "subnets_deleted": true,
+    "nat_deleted": true,
+    "elastic_ip_released": true
+  },
+  "success": true,
+  "account_masked": "********6238",
+  "outputs": {
+    "dynamodb_table_name": "lesson-5-terraform-locks",
+    "ecr_repository_url": "703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-5-ecr",
+    "nat_gateway_id": "nat-0e8cbeb2ece6df541",
+    "private_subnet_ids": [
+      "subnet-0d30668418ad6c48a",
+      "subnet-08ce006e53a0ad975",
+      "subnet-0f4ff7110669451fc"
+    ],
+    "public_subnet_ids": [
+      "subnet-02ed46cc36f3569f7",
+      "subnet-01f17233630af1826",
+      "subnet-0b1fc07fcef72cf08"
+    ],
+    "s3_bucket_url": "s3://dezzlly-lesson-5-tfstate-703697786238-us-west-2",
+    "vpc_id": "vpc-069c4b99bd3056b8c"
+  },
+  "elastic_ip_allocation_id": "eipalloc-0b27d98ba06586aeb",
+  "managed_resource_count": 28,
+  "deployment_verified": true,
+  "finished_utc": "2026-12-16T11:09:31.346820+00:00",
+  "terraform": {
+    "terraform_version": "1.14.9",
+    "platform": "linux_amd64",
+    "provider_selections": {
+      "registry.terraform.io/hashicorp/aws": "6.75.0"
+    }
+  },
+  "execution_environment": "AWS CloudShell (authenticated AWS Console session)"
+}

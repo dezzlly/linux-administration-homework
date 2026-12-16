@@ -5,6 +5,10 @@ Terraform створює в AWS приватний S3-бакет для стей
 блокувань, VPC з 3 публічними та 3 приватними підмережами у трьох зонах
 доступності, Internet Gateway, один NAT Gateway та ECR-репозиторій.
 
+**Перевірено в AWS 16.12.2026:** створено всі 28 ресурсів, перевірено
+S3 remote state та DynamoDB locking, потім виконано повне очищення.
+Докази запуску: [VERIFICATION.md](VERIFICATION.md).
+
 ## Структура
 
 ```text
@@ -30,6 +34,8 @@ lesson-5/
 │       ├── variables.tf
 │       └── outputs.tf
 ├── tests/infrastructure.tftest.hcl
+├── evidence/                  # Звіт AWS API та витяги виводів Terraform
+├── VERIFICATION.md            # Результати реального apply та destroy
 ├── .terraform.lock.hcl         # Зафіксована версія AWS provider
 └── README.md
 ```
@@ -152,6 +158,28 @@ aws ecr describe-repositories --repository-names lesson-5-ecr --region us-west-2
 Для іншого регіону замініть `--region`. S3-стейт має бути зашифрований AES256,
 таблиця — ACTIVE, підмереж — шість, `scanOnPush` — true.
 DynamoDB lock тимчасовий: відсутність lock-рядка після завершення команди нормальна.
+
+### Запуск через AWS CloudShell
+
+За наявності входу в AWS Console можна використати CloudShell з правами
+поточного IAM-користувача. Окремі довгострокові ключі для цього не потрібні.
+Перевірте account через `aws sts get-caller-identity`; розгортання цього ДЗ
+налаштоване на `us-west-2`, навіть якщо саме вікно CloudShell відкрите в іншому регіоні.
+Terraform 1.14.9 для Linux amd64 встановлюється окремо з офіційного
+[HashiCorp Releases](https://releases.hashicorp.com/terraform/1.14.9/),
+із перевіркою SHA256. Робочу директорію та provider доцільно розміщувати в
+`/tmp`, щоб не перевищити квоту домашнього каталогу CloudShell.
+
+Порядок bootstrap, перенесення стейту та очищення залишається тим самим.
+У Bash замість `Move-Item` використовуйте `mv`, а backend-файл створюйте так:
+
+```bash
+terraform output -raw backend_config > backend.hcl
+```
+
+Перед видаленням збережіть резервну копію через
+`terraform state pull > state-before-destroy.tfstate`, вимкніть `backend.tf`
+та виконайте `terraform init -migrate-state` для переходу на локальний стейт.
 
 ## Видалення ресурсів
 

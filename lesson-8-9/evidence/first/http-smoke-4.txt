@@ -1,0 +1,1 @@
+PASS: Nginx proxy, PostgreSQL health, CSRF form, saved note, static files

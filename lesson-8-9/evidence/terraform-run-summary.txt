@@ -1,0 +1,44 @@
+004-terraform-plan.log
+Plan: 6 to add, 0 to change, 0 to destroy.
+
+006-terraform-apply.log
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+
+014-terraform-plan.log
+Plan: 35 to add, 1 to change, 0 to destroy.
+
+016-terraform-apply.log
+Apply complete! Resources: 35 added, 1 changed, 0 destroyed.
+
+022-terraform-plan.log
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+023-terraform-apply.log
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+025-terraform-plan.log
+Plan: 0 to add, 6 to change, 0 to destroy.
+
+031-terraform-plan.log
+No changes. Your infrastructure matches the configuration.
+
+032-terraform-plan.log
+No changes. Your infrastructure matches the configuration.
+
+041-terraform-plan.log
+Plan: 0 to add, 0 to change, 4 to destroy.
+
+043-terraform-apply.log
+Apply complete! Resources: 0 added, 0 changed, 4 destroyed.
+
+046-terraform-plan.log
+Plan: 0 to add, 0 to change, 30 to destroy.
+
+048-terraform-apply.log
+Apply complete! Resources: 0 added, 0 changed, 30 destroyed.
+
+054-terraform-plan.log
+Plan: 0 to add, 0 to change, 6 to destroy.
+
+056-terraform-apply.log
+Apply complete! Resources: 0 added, 0 changed, 6 destroyed.

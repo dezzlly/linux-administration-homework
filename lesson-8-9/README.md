@@ -325,4 +325,5 @@ S3 backend та DynamoDB. Готові зовнішні IAM-ролі залиш�
 - Source: https://github.com/dezzlly/linux-administration-homework/tree/lesson-8-9
 - GitOps: https://github.com/dezzlly/lesson-8-9-gitops/tree/main
 - Архів: `lesson-8-9_Осипенко.zip` (також копія `ДЗ8-9_Осипенко.zip`).
+- У ZIP є source-проєкт і каталог `gitops-repository/` зі знімком перевіреного `main` другого repo.
 - Додайте source URL і ZIP у LMS. Архів не містить credentials, стейтів, планів чи `.git`.

@@ -5,6 +5,10 @@ Terraform встановлює Jenkins та Argo CD через Helm. Jenkins з�
 через Kaniko, публікує ECR image та оновлює окремий GitOps repo; Argo CD автоматично
 синхронізує Helm chart у кластері.
 
+Перевірено в AWS 16.12.2026: два успішні цикли, зокрема автоматичний запуск
+після source commit; Argo CD **Synced / Healthy**, публічний HTTP smoke test — PASS.
+Стенд повністю видалено. Режим авторизації навчального account описано у звіті.
+
 - [Інструкції запуску та очищення](lesson-8-9/README.md)
 - [Перевірка виконання](lesson-8-9/VERIFICATION.md)
 - [Гілка lesson-8-9](https://github.com/dezzlly/linux-administration-homework/tree/lesson-8-9)

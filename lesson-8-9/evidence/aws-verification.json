@@ -1,0 +1,100 @@
+{
+  "started_utc": "2026-12-16T13:05:49.607831+00:00",
+  "region": "us-west-2",
+  "work": "/tmp/dz89-ycxeld6q",
+  "checks": {
+    "correct_aws_account": true,
+    "shared_iam_roles_not_modified": true,
+    "eks_active": true,
+    "infrastructure_plan_no_changes": true,
+    "platform_plan_no_changes": true
+  },
+  "cleanup": {
+    "load_balancer_deleted_before_eks": true,
+    "platform_state_empty": true,
+    "jenkins_ebs_volume_deleted": true,
+    "infrastructure_state_empty": true,
+    "cluster_deleted": true,
+    "vpc_deleted": true,
+    "no_active_nat": true,
+    "ecr_deleted": true,
+    "elastic_ips_released": true,
+    "bootstrap_state_empty": true,
+    "s3_backend_deleted": true,
+    "dynamodb_backend_deleted": true
+  },
+  "success": true,
+  "stage": "terraform state list",
+  "client_cidrs": [
+    "44.222.158.82/32"
+  ],
+  "bootstrap_resources": 6,
+  "platform_ready": true,
+  "outputs": {
+    "cluster_name": "lesson-8-9",
+    "ecr_repository_url": "703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django",
+    "jenkins_agent_role_arn": "",
+    "vpc_id": "vpc-0ecf72a480252d6ac"
+  },
+  "elastic_ip_allocation_ids": [
+    "eipalloc-05a57f38b53b1477b"
+  ],
+  "jenkins_ebs_volume": "vol-08a53d41faf11167e",
+  "cleanup_finished_utc": "2026-12-16T13:57:22.701154+00:00",
+  "infrastructure_plan_commit": "be5d854",
+  "platform_configuration_commit": "0f8231c",
+  "authentication_mode": "Pre-provisioned EKS/node/EBS roles; temporary 12-hour ECR login for Jenkins; no shared IAM role changes",
+  "pipeline_builds": {
+    "first": {
+      "build": {
+        "number": 4,
+        "result": "SUCCESS",
+        "duration": 47490,
+        "timestamp": 1797428152465,
+        "url": "http://jenkins:8080/job/django-cicd/4/",
+        "actions": [
+          {
+            "_class": "hudson.model.CauseAction",
+            "causes": [
+              {
+                "_class": "hudson.model.Cause$UserIdCause",
+                "shortDescription": "Started by user Jenkins Admin",
+                "userId": "admin",
+                "userName": "Jenkins Admin"
+              }
+            ]
+          }
+        ]
+      },
+      "deployed_image": "703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django:42a086a28540-4",
+      "gitops_commit": "fba1c0e5e9c600e17e3ac323c3e73a6b443b2d68",
+      "image_digest": "sha256:066606788e4d5caa5975b1a1e7aac23178c522ce212e7ed266d0a28c80a6c9ea",
+      "success": true
+    },
+    "second": {
+      "build": {
+        "number": 5,
+        "result": "SUCCESS",
+        "duration": 45547,
+        "timestamp": 1797428467484,
+        "url": "http://jenkins:8080/job/django-cicd/5/",
+        "actions": [
+          {
+            "_class": "hudson.model.CauseAction",
+            "causes": [
+              {
+                "_class": "hudson.triggers.SCMTrigger$SCMTriggerCause",
+                "shortDescription": "Started by an SCM change"
+              }
+            ]
+          }
+        ]
+      },
+      "deployed_image": "703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django:1bd202d90e1a-5",
+      "gitops_commit": "4260002fd1ecefd2658bc0c26dd2003bfa79d031",
+      "image_digest": "sha256:560fb3536f87dcb8b4d2eb24b3e3573436c2ee646bcffe976e23a866355dddd3",
+      "success": true
+    }
+  },
+  "exported_utc": "2026-12-16T13:57:24.026813+00:00"
+}

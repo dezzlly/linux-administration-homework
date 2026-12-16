@@ -1,0 +1,215 @@
+{
+  "started_utc": "2026-12-16T13:40:12.234729+00:00",
+  "checks": {
+    "jenkins_success": true,
+    "triggered_by_scm_polling": true,
+    "argocd_automatic_synced_healthy": true,
+    "deployed_image_matches_ecr_digest": true,
+    "deployment_available": true,
+    "public_django_postgres_csrf_static_smoke": true,
+    "jenkins_gp3_pvc_bound": true
+  },
+  "build": {
+    "number": 5,
+    "result": "SUCCESS",
+    "duration": 45547,
+    "timestamp": 1797428467484,
+    "url": "http://jenkins:8080/job/django-cicd/5/",
+    "actions": [
+      {
+        "_class": "hudson.model.CauseAction",
+        "causes": [
+          {
+            "_class": "hudson.triggers.SCMTrigger$SCMTriggerCause",
+            "shortDescription": "Started by an SCM change"
+          }
+        ]
+      }
+    ]
+  },
+  "image_digest": "sha256:560fb3536f87dcb8b4d2eb24b3e3573436c2ee646bcffe976e23a866355dddd3",
+  "gitops_commit": "4260002fd1ecefd2658bc0c26dd2003bfa79d031",
+  "argocd": {
+    "sync": {
+      "comparedTo": {
+        "destination": {
+          "namespace": "lesson-8-9",
+          "server": "https://kubernetes.default.svc"
+        },
+        "ignoreDifferences": [
+          {
+            "group": "apps",
+            "jsonPointers": [
+              "/spec/replicas"
+            ],
+            "kind": "Deployment"
+          }
+        ],
+        "source": {
+          "helm": {
+            "releaseName": "notes"
+          },
+          "path": "charts/django-app",
+          "repoURL": "https://github.com/dezzlly/lesson-8-9-gitops.git",
+          "targetRevision": "main"
+        }
+      },
+      "revision": "4260002fd1ecefd2658bc0c26dd2003bfa79d031",
+      "status": "Synced"
+    },
+    "health": {
+      "lastTransitionTime": "2026-12-16T13:42:59Z",
+      "status": "Healthy"
+    },
+    "operationState": {
+      "finishedAt": "2026-12-16T13:42:26Z",
+      "message": "successfully synced (all tasks run)",
+      "operation": {
+        "initiatedBy": {
+          "automated": true
+        },
+        "retry": {
+          "backoff": {
+            "duration": "5s",
+            "factor": 2,
+            "maxDuration": "3m"
+          },
+          "limit": 5
+        },
+        "sync": {
+          "prune": true,
+          "revision": "4260002fd1ecefd2658bc0c26dd2003bfa79d031",
+          "source": {
+            "helm": {
+              "releaseName": "notes"
+            },
+            "path": "charts/django-app",
+            "repoURL": "https://github.com/dezzlly/lesson-8-9-gitops.git",
+            "targetRevision": "main"
+          },
+          "syncOptions": [
+            "CreateNamespace=true",
+            "RespectIgnoreDifferences=true"
+          ]
+        }
+      },
+      "phase": "Succeeded",
+      "startedAt": "2026-12-16T13:42:23Z",
+      "syncResult": {
+        "resources": [
+          {
+            "group": "",
+            "hookPhase": "Running",
+            "kind": "ConfigMap",
+            "message": "configmap/notes-django-app-nginx unchanged",
+            "name": "notes-django-app-nginx",
+            "namespace": "lesson-8-9",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "",
+            "hookPhase": "Running",
+            "kind": "ConfigMap",
+            "message": "configmap/notes-django-app unchanged",
+            "name": "notes-django-app",
+            "namespace": "lesson-8-9",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "",
+            "hookPhase": "Running",
+            "kind": "Service",
+            "message": "service/notes-django-app-postgres unchanged",
+            "name": "notes-django-app-postgres",
+            "namespace": "lesson-8-9",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "",
+            "hookPhase": "Running",
+            "kind": "Service",
+            "message": "service/notes-django-app unchanged",
+            "name": "notes-django-app",
+            "namespace": "lesson-8-9",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "apps",
+            "hookPhase": "Running",
+            "images": [
+              "703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django:1bd202d90e1a-5",
+              "nginx:stable-alpine"
+            ],
+            "kind": "Deployment",
+            "message": "deployment.apps/notes-django-app configured",
+            "name": "notes-django-app",
+            "namespace": "lesson-8-9",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "autoscaling",
+            "hookPhase": "Running",
+            "kind": "HorizontalPodAutoscaler",
+            "message": "horizontalpodautoscaler.autoscaling/notes-django-app unchanged",
+            "name": "notes-django-app",
+            "namespace": "lesson-8-9",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v2"
+          },
+          {
+            "group": "apps",
+            "hookPhase": "Running",
+            "images": [
+              "postgres:17-alpine"
+            ],
+            "kind": "StatefulSet",
+            "message": "statefulset.apps/notes-django-app-postgres unchanged",
+            "name": "notes-django-app-postgres",
+            "namespace": "lesson-8-9",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          }
+        ],
+        "revision": "4260002fd1ecefd2658bc0c26dd2003bfa79d031",
+        "source": {
+          "helm": {
+            "releaseName": "notes"
+          },
+          "path": "charts/django-app",
+          "repoURL": "https://github.com/dezzlly/lesson-8-9-gitops.git",
+          "targetRevision": "main"
+        }
+      }
+    }
+  },
+  "deployed_image": "703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django:1bd202d90e1a-5",
+  "ecr_image": {
+    "registryId": "703697786238",
+    "repositoryName": "lesson-8-9-django",
+    "imageDigest": "sha256:560fb3536f87dcb8b4d2eb24b3e3573436c2ee646bcffe976e23a866355dddd3",
+    "imageTags": [
+      "1bd202d90e1a-5"
+    ],
+    "imageSizeInBytes": 60513087,
+    "imagePushedAt": "2026-12-16T13:41:47.988000+00:00",
+    "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+    "artifactMediaType": "application/vnd.oci.image.config.v1+json",
+    "imageStatus": "ACTIVE"
+  },
+  "load_balancer_hostname": "a7528e68a272f434fb9fa6bed96bf507-349801034.us-west-2.elb.amazonaws.com",
+  "jenkins_ebs_volume": "vol-08a53d41faf11167e",
+  "success": true,
+  "finished_utc": "2026-12-16T13:43:11.031951+00:00"
+}

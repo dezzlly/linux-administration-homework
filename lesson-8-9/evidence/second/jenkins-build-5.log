@@ -1,0 +1,447 @@
+Started by an SCM change
+Obtained lesson-8-9/Jenkinsfile from git https://github.com/dezzlly/linux-administration-homework.git
+[Pipeline] Start of Pipeline
+[Pipeline] podTemplate
+[Pipeline] {
+[Pipeline] node
+Created Pod: kubernetes jenkins/django-cicd-5-f0htr-6qbwl-661xh
+[PodInfo] jenkins/django-cicd-5-f0htr-6qbwl-661xh
+	Container [git] waiting [ContainerCreating] No message
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kaniko] waiting [ContainerCreating] No message
+	Container [python] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [git python kaniko jnlp]
+[PodInfo] jenkins/django-cicd-5-f0htr-6qbwl-661xh
+	Container [git] waiting [ContainerCreating] No message
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kaniko] waiting [ContainerCreating] No message
+	Container [python] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [git python kaniko jnlp]
+[PodInfo] jenkins/django-cicd-5-f0htr-6qbwl-661xh
+	Container [git] waiting [ContainerCreating] No message
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kaniko] waiting [ContainerCreating] No message
+	Container [python] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [git python kaniko jnlp]
+[PodInfo] jenkins/django-cicd-5-f0htr-6qbwl-661xh
+	Container [git] waiting [ContainerCreating] No message
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kaniko] waiting [ContainerCreating] No message
+	Container [python] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [git python kaniko jnlp]
+Agent django-cicd-5-f0htr-6qbwl-661xh is provisioned from template django-cicd_5-f0htr-6qbwl
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    kubernetes.jenkins.io/last-refresh: "1797428468480"
+    buildUrl: "http://jenkins.jenkins.svc.cluster.local:8080/job/django-cicd/5/"
+    runUrl: "job/django-cicd/5/"
+  labels:
+    jenkins/jenkins-jenkins-agent: "true"
+    jenkins/label-digest: "699e6b06af32b13cc7f2bff6caff3fa6eacc7ac2"
+    jenkins/label: "django-cicd_5-f0htr"
+    kubernetes.jenkins.io/controller: "http___jenkins_jenkins_svc_cluster_local_8080x"
+  name: "django-cicd-5-f0htr-6qbwl-661xh"
+  namespace: "jenkins"
+spec:
+  containers:
+  - command:
+    - "sh"
+    - "-c"
+    - "sleep 86400"
+    env:
+    - name: "HOME"
+      value: "/tmp"
+    image: "alpine/git:v2.49.1"
+    name: "git"
+    resources:
+      limits:
+        cpu: "1"
+        memory: "256Mi"
+      requests:
+        cpu: "100m"
+        memory: "128Mi"
+    securityContext:
+      runAsGroup: 1000
+      runAsUser: 1000
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  - command:
+    - "sh"
+    - "-c"
+    - "sleep 86400"
+    image: "python:3.12-alpine"
+    name: "python"
+    resources:
+      limits:
+        cpu: "1"
+        memory: "256Mi"
+      requests:
+        cpu: "100m"
+        memory: "64Mi"
+    securityContext:
+      runAsGroup: 1000
+      runAsUser: 1000
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  - command:
+    - "/busybox/cat"
+    env:
+    - name: "PATH"
+      value: "/busybox:/kaniko:/usr/local/bin:/usr/bin:/bin"
+    - name: "AWS_SDK_LOAD_CONFIG"
+      value: "true"
+    - name: "AWS_EC2_METADATA_DISABLED"
+      value: "true"
+    image: "gcr.io/kaniko-project/executor:v1.23.2-debug"
+    name: "kaniko"
+    resources:
+      limits:
+        cpu: "2"
+        memory: "2Gi"
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+    securityContext:
+      runAsUser: 0
+    tty: true
+    volumeMounts:
+    - mountPath: "/kaniko/.docker"
+      name: "docker-config"
+    - mountPath: "/kaniko/ecr-token"
+      name: "ecr-token"
+      readOnly: true
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  - args:
+    - "********"
+    - "django-cicd-5-f0htr-6qbwl-661xh"
+    env:
+    - name: "JENKINS_SECRET"
+      value: "[REDACTED]"
+    - name: "JENKINS_TUNNEL"
+      value: "jenkins-agent.jenkins.svc.cluster.local:50000"
+    - name: "JENKINS_AGENT_NAME"
+      value: "django-cicd-5-f0htr-6qbwl-661xh"
+    - name: "REMOTING_OPTS"
+      value: "-noReconnectAfter 1d"
+    - name: "JENKINS_NAME"
+      value: "django-cicd-5-f0htr-6qbwl-661xh"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkins.jenkins.svc.cluster.local:8080/"
+    image: "jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25"
+    imagePullPolicy: "IfNotPresent"
+    name: "jnlp"
+    resources:
+      limits:
+        memory: "512Mi"
+        cpu: "500m"
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+    tty: false
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  securityContext:
+    fsGroup: 1000
+  serviceAccountName: "jenkins-agent"
+  volumes:
+  - emptyDir: {}
+    name: "docker-config"
+  - name: "ecr-token"
+    secret:
+      optional: true
+      secretName: "kaniko-ecr-config"
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+
+Running on django-cicd-5-f0htr-6qbwl-661xh in /home/jenkins/agent/workspace/django-cicd
+[Pipeline] {
+[Pipeline] container
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout Django)
+[Pipeline] checkout
+[2026-12-16T13:41:18.801Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:18.801Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:20.160Z] Selected Git installation does not exist. Using Default
+[2026-12-16T13:41:20.160Z] The recommended git tool is: NONE
+[2026-12-16T13:41:24.460Z] No credentials specified
+[2026-12-16T13:41:24.460Z] Warning: JENKINS-30600: special launcher org.csanchez.jenkins.plugins.kubernetes.pipeline.ContainerExecDecorator$1@3c090e16; decorates RemoteLauncher[hudson.remoting.Channel@6ef13285:JNLP4-connect connection from ip-10-89-4-94.us-west-2.compute.internal/10.89.4.94:48002] will be ignored (a typical symptom is the Git executable not being run inside a designated container)
+[2026-12-16T13:41:24.471Z] Cloning the remote Git repository
+[2026-12-16T13:41:24.659Z] Cloning repository https://github.com/dezzlly/linux-administration-homework.git
+[2026-12-16T13:41:25.076Z]  > git init /home/jenkins/agent/workspace/django-cicd # timeout=10
+[2026-12-16T13:41:25.464Z] Fetching upstream changes from https://github.com/dezzlly/linux-administration-homework.git
+[2026-12-16T13:41:25.464Z]  > git --version # timeout=10
+[2026-12-16T13:41:25.475Z]  > git --version # 'git version 2.47.3'
+[2026-12-16T13:41:25.476Z]  > git fetch --tags --force --progress -- https://github.com/dezzlly/linux-administration-homework.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-16T13:41:26.574Z]  > git config remote.origin.url https://github.com/dezzlly/linux-administration-homework.git # timeout=10
+[2026-12-16T13:41:26.582Z]  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-16T13:41:30.365Z] Avoid second fetch
+[2026-12-16T13:41:30.454Z] Checking out Revision 1bd202d90e1a2f64582c1ea9406f4a2cda5a9a0a (refs/remotes/origin/lesson-8-9)
+[2026-12-16T13:41:30.370Z]  > git rev-parse refs/remotes/origin/lesson-8-9^{commit} # timeout=10
+[2026-12-16T13:41:30.466Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-16T13:41:30.552Z]  > git checkout -f 1bd202d90e1a2f64582c1ea9406f4a2cda5a9a0a # timeout=10
+[2026-12-16T13:41:31.554Z] Commit message: "Record successful real AWS Jenkins to Argo CD delivery"
+[2026-12-16T13:41:31.559Z]  > git rev-list --no-walk 42a086a28540007f06607e59fb2398ef301d4aab # timeout=10
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-16T13:41:31.744Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:31.745Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:32.473Z] + git rev-parse HEAD
+[2026-12-16T13:41:32.474Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:32.482Z] Warning: container step on unpatched container git
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build and push ECR)
+[Pipeline] container
+[Pipeline] {
+[Pipeline] sh
+[2026-12-16T13:41:32.816Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:32.816Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:32.816Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:32.816Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:33.385Z] [36mINFO[0m[0000] Using dockerignore file: /home/jenkins/agent/workspace/django-cicd/.dockerignore 
+[2026-12-16T13:41:33.386Z] [36mINFO[0m[0000] Retrieving image manifest python:3.12-slim   
+[2026-12-16T13:41:33.386Z] [36mINFO[0m[0000] Retrieving image python:3.12-slim from registry index.docker.io 
+[2026-12-16T13:41:33.386Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:33.386Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:33.649Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:33.649Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:33.966Z] [36mINFO[0m[0000] Built cross stage deps: map[]                
+[2026-12-16T13:41:33.966Z] [36mINFO[0m[0000] Retrieving image manifest python:3.12-slim   
+[2026-12-16T13:41:33.966Z] [36mINFO[0m[0000] Returning cached image manifest              
+[2026-12-16T13:41:33.966Z] [36mINFO[0m[0000] Executing 0 build triggers                   
+[2026-12-16T13:41:33.966Z] [36mINFO[0m[0000] Building stage 'python:3.12-slim' [idx: '0', base-idx: '-1'] 
+[2026-12-16T13:41:33.966Z] [36mINFO[0m[0000] Unpacking rootfs as cmd COPY requirements.txt . requires it. 
+[2026-12-16T13:41:33.966Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:33.966Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:34.236Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:34.236Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:34.568Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:34.568Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:34.951Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:34.952Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:35.398Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:35.398Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:35.936Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:35.936Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_NO_CACHE_DIR=1 
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] WORKDIR /app                                 
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] Cmd: workdir                                 
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] Changed working directory to /app            
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] Creating directory /app with uid -1 and gid -1 
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] Taking snapshot of files...                  
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] COPY requirements.txt .                      
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] Taking snapshot of files...                  
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] RUN pip install --no-cache-dir -r requirements.txt     && groupadd --system django     && useradd --system --gid django django 
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] Initializing snapshotter ...                 
+[2026-12-16T13:41:36.569Z] [36mINFO[0m[0003] Taking snapshot of full filesystem...        
+[2026-12-16T13:41:36.570Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:36.570Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:36.840Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:36.840Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:37.166Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:37.166Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:37.561Z] [36mINFO[0m[0004] Cmd: /bin/sh                                 
+[2026-12-16T13:41:37.561Z] [36mINFO[0m[0004] Args: [-c pip install --no-cache-dir -r requirements.txt     && groupadd --system django     && useradd --system --gid django django] 
+[2026-12-16T13:41:37.561Z] [36mINFO[0m[0004] Running: [/bin/sh -c pip install --no-cache-dir -r requirements.txt     && groupadd --system django     && useradd --system --gid django django] 
+[2026-12-16T13:41:37.562Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:37.562Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:37.861Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:37.861Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:38.173Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:38.173Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:38.553Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:38.553Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:39.004Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:39.004Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:39.534Z] Collecting Django==5.2.20 (from -r requirements.txt (line 1))
+[2026-12-16T13:41:39.535Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:39.535Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:39.799Z]   Downloading django-5.2.20-py3-none-any.whl.metadata (4.1 kB)
+[2026-12-16T13:41:39.799Z] Collecting psycopg==3.3.10 (from psycopg[binary]==3.3.10->-r requirements.txt (line 2))
+[2026-12-16T13:41:39.799Z]   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+[2026-12-16T13:41:39.799Z] Collecting gunicorn==27.0.1 (from -r requirements.txt (line 3))
+[2026-12-16T13:41:39.799Z]   Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+[2026-12-16T13:41:39.799Z] Collecting asgiref>=3.8.1 (from Django==5.2.20->-r requirements.txt (line 1))
+[2026-12-16T13:41:39.799Z]   Downloading asgiref-3.14.0-py3-none-any.whl.metadata (13 kB)
+[2026-12-16T13:41:39.799Z] Collecting sqlparse>=0.3.1 (from Django==5.2.20->-r requirements.txt (line 1))
+[2026-12-16T13:41:39.799Z]   Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)
+[2026-12-16T13:41:39.799Z] Collecting typing-extensions>=4.6 (from psycopg==3.3.10->psycopg[binary]==3.3.10->-r requirements.txt (line 2))
+[2026-12-16T13:41:39.799Z]   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+[2026-12-16T13:41:39.799Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:39.799Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:40.074Z] Collecting psycopg-binary==3.3.10 (from psycopg[binary]==3.3.10->-r requirements.txt (line 2))
+[2026-12-16T13:41:40.074Z]   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+[2026-12-16T13:41:40.074Z] Downloading django-5.2.20-py3-none-any.whl (8.3 MB)
+[2026-12-16T13:41:40.075Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:40.075Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:40.341Z]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 162.9 MB/s eta 0:00:00
+[2026-12-16T13:41:40.341Z] Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+[2026-12-16T13:41:40.341Z] Downloading gunicorn-27.0.1-py3-none-any.whl (263 kB)
+[2026-12-16T13:41:40.341Z] Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+[2026-12-16T13:41:40.341Z]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 618.2 MB/s eta 0:00:00
+[2026-12-16T13:41:40.341Z] Downloading asgiref-3.14.0-py3-none-any.whl (28 kB)
+[2026-12-16T13:41:40.341Z] Downloading sqlparse-0.6.1-py3-none-any.whl (51 kB)
+[2026-12-16T13:41:40.341Z] Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+[2026-12-16T13:41:40.341Z] Installing collected packages: typing-extensions, sqlparse, psycopg-binary, gunicorn, asgiref, psycopg, Django
+[2026-12-16T13:41:40.341Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:40.341Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:40.613Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:40.613Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:40.966Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:40.966Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:41.337Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:41.337Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:41.785Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:41.785Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:42.314Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:42.314Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:42.947Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:42.947Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:43.706Z] Successfully installed Django-5.2.20 asgiref-3.14.0 gunicorn-27.0.1 psycopg-3.3.10 psycopg-binary-3.3.10 sqlparse-0.6.1 typing-extensions-4.16.0
+[2026-12-16T13:41:43.706Z] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[2026-12-16T13:41:43.706Z] 
+[2026-12-16T13:41:43.706Z] [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[2026-12-16T13:41:43.706Z] [notice] To update, run: pip install --upgrade pip
+[2026-12-16T13:41:43.706Z] [36mINFO[0m[0010] Taking snapshot of full filesystem...        
+[2026-12-16T13:41:43.706Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:43.706Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:43.968Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:43.968Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:44.287Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:44.287Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:44.658Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:44.658Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:45.108Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:45.108Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:45.636Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:45.637Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:46.274Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:46.274Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:47.034Z] [36mINFO[0m[0013] COPY --chown=django:django . .               
+[2026-12-16T13:41:47.034Z] [36mINFO[0m[0013] Taking snapshot of files...                  
+[2026-12-16T13:41:47.034Z] [36mINFO[0m[0013] RUN mkdir -p /app/staticfiles     && chown django:django /app/staticfiles     && chmod +x /app/entrypoint.sh 
+[2026-12-16T13:41:47.034Z] [36mINFO[0m[0013] Cmd: /bin/sh                                 
+[2026-12-16T13:41:47.034Z] [36mINFO[0m[0013] Args: [-c mkdir -p /app/staticfiles     && chown django:django /app/staticfiles     && chmod +x /app/entrypoint.sh] 
+[2026-12-16T13:41:47.034Z] [36mINFO[0m[0013] Running: [/bin/sh -c mkdir -p /app/staticfiles     && chown django:django /app/staticfiles     && chmod +x /app/entrypoint.sh] 
+[2026-12-16T13:41:47.034Z] [36mINFO[0m[0013] Taking snapshot of full filesystem...        
+[2026-12-16T13:41:47.035Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:47.035Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:47.295Z] [36mINFO[0m[0014] USER django                                  
+[2026-12-16T13:41:47.295Z] [36mINFO[0m[0014] Cmd: USER                                    
+[2026-12-16T13:41:47.295Z] [36mINFO[0m[0014] EXPOSE 8000                                  
+[2026-12-16T13:41:47.295Z] [36mINFO[0m[0014] Cmd: EXPOSE                                  
+[2026-12-16T13:41:47.295Z] [36mINFO[0m[0014] Adding exposed port: 8000/tcp                
+[2026-12-16T13:41:47.295Z] [36mINFO[0m[0014] ENTRYPOINT ["/app/entrypoint.sh"]            
+[2026-12-16T13:41:47.295Z] [36mINFO[0m[0014] CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--access-logfile", "-", "--error-logfile", "-"] 
+[2026-12-16T13:41:47.296Z] [36mINFO[0m[0014] Pushing image to 703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django:1bd202d90e1a-5 
+[2026-12-16T13:41:47.296Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:47.296Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:47.556Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:47.556Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:47.870Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:47.870Z] Warning: container step on unpatched container kaniko
+[2026-12-16T13:41:48.241Z] [36mINFO[0m[0015] Pushed 703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django@sha256:560fb3536f87dcb8b4d2eb24b3e3573436c2ee646bcffe976e23a866355dddd3 
+[2026-12-16T13:41:48.242Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:48.242Z] Warning: container step on unpatched container kaniko
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] archiveArtifacts
+[2026-12-16T13:41:48.318Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:48.321Z] Archiving artifacts
+[2026-12-16T13:41:49.070Z] Recording fingerprints
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Update GitOps main)
+[Pipeline] sh
+[2026-12-16T13:41:49.347Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:49.348Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:49.923Z] + git clone --single-branch --branch main https://github.com/dezzlly/lesson-8-9-gitops.git gitops
+[2026-12-16T13:41:49.923Z] Cloning into 'gitops'...
+[2026-12-16T13:41:49.924Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:50.186Z] Warning: container step on unpatched container git
+[Pipeline] container
+[Pipeline] {
+[Pipeline] sh
+[2026-12-16T13:41:50.268Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:50.268Z] Warning: container step on unpatched container python
+[2026-12-16T13:41:50.268Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:50.268Z] Warning: container step on unpatched container python
+[2026-12-16T13:41:50.837Z] + python lesson-8-9/scripts/update-values.py gitops/charts/django-app/values.yaml 703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django 1bd202d90e1a-5
+[2026-12-16T13:41:50.837Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:50.837Z] Warning: container step on unpatched container python
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] withCredentials
+[2026-12-16T13:41:50.911Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:50.918Z] Masking supported pattern matches of $GIT_TOKEN
+[Pipeline] {
+[Pipeline] sh
+[2026-12-16T13:41:50.965Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:50.966Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:51.487Z] [main 4260002] Deploy Django 1bd202d90e1a-5 (source 1bd202d90e1a2f64582c1ea9406f4a2cda5a9a0a)
+[2026-12-16T13:41:51.487Z]  1 file changed, 1 insertion(+), 1 deletion(-)
+[2026-12-16T13:41:51.488Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:51.749Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:52.059Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:52.429Z] To https://github.com/dezzlly/lesson-8-9-gitops.git
+[2026-12-16T13:41:52.429Z]    fba1c0e..4260002  HEAD -> main
+[2026-12-16T13:41:52.429Z] Warning: container step on unpatched container git
+[Pipeline] }
+[2026-12-16T13:41:52.453Z] Warning: container step on unpatched container git
+[Pipeline] // withCredentials
+[Pipeline] archiveArtifacts
+[2026-12-16T13:41:52.522Z] Warning: container step on unpatched container git
+[2026-12-16T13:41:52.528Z] Archiving artifacts
+[2026-12-16T13:41:52.546Z] Recording fingerprints
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-16T13:41:52.692Z] Published 703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-8-9-django:1bd202d90e1a-5. Argo CD will reconcile GitOps main automatically.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // podTemplate
+[Pipeline] End of Pipeline
+Finished: SUCCESS

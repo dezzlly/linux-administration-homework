@@ -17,7 +17,6 @@ provider "helm" {
 }
 module "jenkins" {
   source              = "../modules/jenkins"
-  agent_role_arn      = ""
   ecr_repository_url  = var.ecr_repository_url
   gitops_repo_url     = "https://github.com/dezzlly/lesson-8-9-gitops.git"
   source_repo_url     = "https://github.com/dezzlly/linux-administration-homework.git"

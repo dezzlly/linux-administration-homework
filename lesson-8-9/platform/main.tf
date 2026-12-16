@@ -16,10 +16,6 @@ data "aws_eks_cluster" "this" {
 data "aws_ecr_repository" "this" {
   name = "${var.cluster_name}-django"
 }
-data "aws_iam_role" "agent" {
-  count = var.ecr_token_auth ? 0 : 1
-  name  = "${var.cluster_name}-jenkins-agent"
-}
 provider "kubernetes" {
   host                   = data.aws_eks_cluster.this.endpoint
   cluster_ca_certificate = base64decode(data.aws_eks_cluster.this.certificate_authority[0].data)
@@ -50,7 +46,6 @@ resource "kubernetes_storage_class_v1" "gp3" {
 }
 module "jenkins" {
   source             = "../modules/jenkins"
-  agent_role_arn     = var.ecr_token_auth ? "" : data.aws_iam_role.agent[0].arn
   ecr_repository_url = data.aws_ecr_repository.this.repository_url
   gitops_repo_url    = var.gitops_repo_url
   source_repo_url    = var.source_repo_url

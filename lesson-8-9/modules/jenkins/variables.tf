@@ -2,9 +2,6 @@ variable "chart_version" {
   type    = string
   default = "5.15.12"
 }
-variable "agent_role_arn" {
-  type = string
-}
 variable "ecr_repository_url" {
   type = string
 }

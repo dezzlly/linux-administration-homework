@@ -1,3 +1,19 @@
+# Домашнє завдання №8–9 — Jenkins + Argo CD
+
+Поточна робота: **[lesson-8-9/](lesson-8-9/README.md)**.
+Terraform встановлює Jenkins та Argo CD через Helm. Jenkins збирає Django
+через Kaniko, публікує ECR image та оновлює окремий GitOps repo; Argo CD автоматично
+синхронізує Helm chart у кластері.
+
+- [Інструкції запуску та очищення](lesson-8-9/README.md)
+- [Перевірка виконання](lesson-8-9/VERIFICATION.md)
+- [Гілка lesson-8-9](https://github.com/dezzlly/linux-administration-homework/tree/lesson-8-9)
+- [GitOps repo / main](https://github.com/dezzlly/lesson-8-9-gitops/tree/main)
+
+Попередні роботи збережені у каталогах `lesson-5/`, `lesson-7/` та відповідних Git-гілках.
+
+---
+
 # Домашнє завдання №7 — Вивчення Helm
 
 Поточна робота: **[lesson-7/](lesson-7/README.md)** — EKS у мережі ДЗ5,

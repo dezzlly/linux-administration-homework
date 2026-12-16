@@ -37,7 +37,7 @@ spec:
         - {name: AWS_SDK_LOAD_CONFIG, value: 'true'}
         - {name: AWS_EC2_METADATA_DISABLED, value: 'true'}
       resources:
-        requests: {cpu: 500m, memory: 512Mi}
+        requests: {cpu: 250m, memory: 512Mi}
         limits: {cpu: '2', memory: 2Gi}
       volumeMounts:
         - {name: docker-config, mountPath: /kaniko/.docker}

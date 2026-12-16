@@ -12,7 +12,7 @@ variables {
   public_access_cidrs = ["203.0.113.10/32"]
 }
 run "secure_infrastructure" {
-  command = plan
+  command = apply
   assert {
     condition     = module.eks.jenkins_agent_role_arn != ""
     error_message = "The default configuration must provision a Jenkins identity."
@@ -23,7 +23,7 @@ run "secure_infrastructure" {
   }
 }
 run "training_roles" {
-  command = plan
+  command = apply
   variables {
     existing_cluster_role_arn = "arn:aws:iam::123456789012:role/preprovisioned-cluster"
     existing_node_role_arn    = "arn:aws:iam::123456789012:role/preprovisioned-node"

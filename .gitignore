@@ -13,3 +13,8 @@ terraform.tfvars
 backend.hcl
 backend.tf.disabled
 crash.log
+
+# Database homework generated state and local configuration
+**/tfplan
+**/backend.hcl
+**/crash.log

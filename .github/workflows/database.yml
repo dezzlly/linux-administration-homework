@@ -1,0 +1,25 @@
+name: Verify database module homework
+on:
+  push:
+    branches: [lesson-db-module]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: lesson-db-module
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.14.9
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false -lockfile=readonly
+      - run: terraform validate -no-color
+      - run: terraform test -no-color
+      - run: terraform -chdir=bootstrap init -input=false -lockfile=readonly
+      - run: terraform -chdir=bootstrap validate -no-color

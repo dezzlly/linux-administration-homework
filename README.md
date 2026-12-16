@@ -1,3 +1,15 @@
+# Домашнє завдання — Terraform-модуль баз даних
+
+Поточна робота: **[lesson-db-module/](lesson-db-module/README.md)**.
+Універсальний модуль RDS PostgreSQL / MySQL та Aurora, окремі subnet/security/
+parameter groups, Secrets Manager, приклади запуску та тести.
+
+- [Код та інструкції](lesson-db-module/README.md)
+- [Перевірка](lesson-db-module/VERIFICATION.md)
+- [Гілка lesson-db-module](https://github.com/dezzlly/linux-administration-homework/tree/lesson-db-module)
+
+---
+
 # Домашнє завдання №8–9 — Jenkins + Argo CD
 
 Поточна робота: **[lesson-8-9/](lesson-8-9/README.md)**.

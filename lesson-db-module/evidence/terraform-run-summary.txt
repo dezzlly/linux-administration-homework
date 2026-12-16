@@ -1,0 +1,29 @@
+002-terraform-validate.log
+Success! The configuration is valid.
+
+003-terraform-test.log
+Success! 10 passed, 0 failed.
+
+005-terraform-apply.log
+Plan: 6 to add, 0 to change, 0 to destroy.
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+
+007-terraform-validate.log
+Success! The configuration is valid.
+
+008-terraform-plan.log
+Plan: 26 to add, 0 to change, 0 to destroy.
+
+009-terraform-apply.log
+Apply complete! Resources: 26 added, 0 changed, 0 destroyed.
+
+011-terraform-plan.log
+No changes. Your infrastructure matches the configuration.
+
+012-terraform-destroy.log
+Plan: 0 to add, 0 to change, 26 to destroy.
+Destroy complete! Resources: 26 destroyed.
+
+014-terraform-destroy.log
+Plan: 0 to add, 0 to change, 6 to destroy.
+Destroy complete! Resources: 6 destroyed.

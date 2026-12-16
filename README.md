@@ -4,6 +4,9 @@
 Універсальний модуль RDS PostgreSQL / MySQL та Aurora, окремі subnet/security/
 parameter groups, Secrets Manager, приклади запуску та тести.
 
+Перевірено в AWS 16.12.2026: усі чотири режими створені, повторний plan без змін.
+Стенд повністю видалено. Terraform tests: 11/11; GitHub Actions — PASS.
+
 - [Код та інструкції](lesson-db-module/README.md)
 - [Перевірка](lesson-db-module/VERIFICATION.md)
 - [Гілка lesson-db-module](https://github.com/dezzlly/linux-administration-homework/tree/lesson-db-module)

@@ -1,0 +1,118 @@
+{
+  "started_utc": "2026-12-16T11:53:40.959234+00:00",
+  "source_commit": "7838c043de11cb3f43064e4a04d2e1509a17860b",
+  "region": "us-west-2",
+  "checks": {
+    "correct_aws_account": true,
+    "previous_network_was_removed": true,
+    "no_existing_lesson7_cluster": true,
+    "no_existing_lesson7_ecr": true,
+    "preprovisioned_roles_not_managed": true,
+    "eks_active_same_existing_vpc": true,
+    "private_api_and_restricted_public_api": true,
+    "metrics_server_active": true,
+    "two_ready_private_nodes": true,
+    "image_pushed_to_ecr": true,
+    "configmap_used_by_django": true,
+    "internet_facing_load_balancer_in_existing_vpc": true,
+    "public_http_postgres_csrf_note_static_smoke": true,
+    "real_hpa_scale_up_and_down": true,
+    "hpa_never_above_six": true,
+    "http_healthy_after_hpa": true,
+    "terraform_idempotent_plan_exit_zero": true
+  },
+  "cleanup": {
+    "load_balancer_deleted_before_eks": true,
+    "eks_state_empty": true,
+    "cluster_deleted": true,
+    "ecr_deleted": true,
+    "bootstrap_state_empty": true,
+    "vpc_deleted": true,
+    "no_active_bootstrap_nat": true,
+    "s3_backend_deleted": true,
+    "dynamodb_backend_deleted": true,
+    "elastic_ip_released": true
+  },
+  "success": true,
+  "bootstrap_resources": 26,
+  "eks_stack_resources": 19,
+  "initial_commit": "44a69dff90915b13ca49036b8b2efafa6fa29114",
+  "iam_roles_mode": "Pre-provisioned shared training roles; no role/policy mutations",
+  "outputs": {
+    "cluster_endpoint": "https://4B3C3BF409674C3638D0B45DD6CE8160.yl4.us-west-2.eks.amazonaws.com",
+    "cluster_name": "lesson-7",
+    "configure_kubectl": "aws eks update-kubeconfig --region us-west-2 --name lesson-7",
+    "ecr_repository_url": "703697786238.dkr.ecr.us-west-2.amazonaws.com/lesson-7-django",
+    "private_subnet_ids": [
+      "subnet-00bb679e2c18139ef",
+      "subnet-067af2af9afac7efb",
+      "subnet-095fdd5076a09a534"
+    ],
+    "vpc_id": "vpc-0967547f9a3631262"
+  },
+  "nodes": [
+    {
+      "name": "ip-10-0-5-55.us-west-2.compute.internal",
+      "addresses": [
+        {
+          "address": "10.0.5.55",
+          "type": "InternalIP"
+        },
+        {
+          "address": "ip-10-0-5-55.us-west-2.compute.internal",
+          "type": "InternalDNS"
+        },
+        {
+          "address": "ip-10-0-5-55.us-west-2.compute.internal",
+          "type": "Hostname"
+        }
+      ]
+    },
+    {
+      "name": "ip-10-0-6-54.us-west-2.compute.internal",
+      "addresses": [
+        {
+          "address": "10.0.6.54",
+          "type": "InternalIP"
+        },
+        {
+          "address": "ip-10-0-6-54.us-west-2.compute.internal",
+          "type": "InternalDNS"
+        },
+        {
+          "address": "ip-10-0-6-54.us-west-2.compute.internal",
+          "type": "Hostname"
+        }
+      ]
+    }
+  ],
+  "image": {
+    "registryId": "703697786238",
+    "repositoryName": "lesson-7-django",
+    "imageDigest": "sha256:0f12835e892b2e003d63e1a81b7352de250b45f8580d31906743085a45de16ef",
+    "imageTags": [
+      "7838c043de11"
+    ],
+    "imageSizeInBytes": 58046817,
+    "imagePushedAt": "2026-12-16T12:17:51.179000+00:00",
+    "imageManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "artifactMediaType": "application/vnd.docker.container.image.v1+json",
+    "imageStatus": "ACTIVE"
+  },
+  "configmap": {
+    "DJANGO_ALLOWED_HOSTS": "localhost,127.0.0.1,.elb.amazonaws.com",
+    "DJANGO_DEBUG": "0",
+    "POSTGRES_DB": "docker_homework",
+    "POSTGRES_HOST": "notes-django-app-postgres",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "django"
+  },
+  "load_balancer_hostname": "a04050ade69104fecb7fb70175de1988-1269329294.us-west-2.elb.amazonaws.com",
+  "load_balancer_name": "a04050ade69104fecb7fb70175de1988",
+  "hpa_max_observed_replicas": 6,
+  "deployment_verified": true,
+  "finished_utc": "2026-12-16T12:35:21.343216+00:00",
+  "elastic_ip_allocation_id": "eipalloc-0f2baf1d0fbee9beb",
+  "iam_initial_create_role_denied_resolved_with_existing_roles": true,
+  "execution_environment": "AWS CloudShell (authenticated Console session)"
+}

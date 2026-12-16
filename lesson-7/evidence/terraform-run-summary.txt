@@ -1,0 +1,43 @@
+AWS lesson-7 live verification
+Source commit: 7838c043de11cb3f43064e4a04d2e1509a17860b
+
+008-terraform-plan.log
+Plan: 26 to add, 0 to change, 0 to destroy.
+
+010-terraform-apply.log
+Apply complete! Resources: 26 added, 0 changed, 0 destroyed.
+
+013-terraform-plan.log
+Plan: 25 to add, 0 to change, 0 to destroy.
+
+019-terraform-plan.log
+Plan: 6 to add, 0 to change, 0 to destroy.
+
+022-terraform-apply.log
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+
+026-bash-scripts_deploy.sh.log
+Release "notes" does not exist. Installing it now.
+
+039-python3-.._scripts_smoke_test.py.log
+PASS: Nginx proxy, PostgreSQL health, CSRF form, saved note, static files
+
+040-python3-scripts_check-hpa.py.log
+PASS: real metrics-driven scale-up and scale-down
+
+041-terraform-plan.log
+No changes. Your infrastructure matches the configuration.
+
+047-terraform-plan.log
+Plan: 0 to add, 0 to change, 19 to destroy.
+
+049-terraform-apply.log
+Apply complete! Resources: 0 added, 0 changed, 19 destroyed.
+
+053-terraform-plan.log
+Plan: 0 to add, 0 to change, 26 to destroy.
+
+055-terraform-apply.log
+Apply complete! Resources: 0 added, 0 changed, 26 destroyed.
+
+Only the lesson-7 stack and its explicitly restored bootstrap network/backend were managed.

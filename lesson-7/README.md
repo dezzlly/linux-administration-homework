@@ -94,10 +94,10 @@ terraform -chdir=bootstrap output -raw backend_config > backend.hcl
 ```bash
 client_ip=$(curl -fsS https://checkip.amazonaws.com | tr -d '\n')
 export TF_VAR_public_access_cidrs="[\"$client_ip/32\"]"
-# У навчальному account без iam:CreateRole використайте готові ролі:
-# account=$(aws sts get-caller-identity --query Account --output text)
-# export TF_VAR_existing_cluster_role_arn="arn:aws:iam::$account:role/focc-eks-cluster-role"
-# export TF_VAR_existing_node_role_arn="arn:aws:iam::$account:role/focc-eks-managed-node-role"
+# Для поточного навчального account використайте готові ролі:
+account=$(aws sts get-caller-identity --query Account --output text)
+export TF_VAR_existing_cluster_role_arn="arn:aws:iam::$account:role/focc-eks-cluster-role"
+export TF_VAR_existing_node_role_arn="arn:aws:iam::$account:role/focc-eks-managed-node-role"
 terraform init -backend-config=backend.hcl
 terraform plan -out=lesson-7.tfplan
 terraform apply lesson-7.tfplan
@@ -113,6 +113,8 @@ kubectl top nodes
 IAM principal, що створив кластер; для іншого principal потрібен EKS access entry.
 Не створюйте кластер під одним користувачем і не перевіряйте під іншим.
 
+У власному account, де таких готових ролей немає, пропустіть три команди
+`account=...` / `export TF_VAR_existing_...` та дозвольте модулю створити свої ролі.
 Параметри `existing_cluster_role_arn` та `existing_node_role_arn` дають змогу
 використати попередньо налаштовані адміністратором ролі. У цьому режимі Terraform
 не створює, не змінює та не видаляє ролі або їхні policies; потрібен `iam:PassRole`.
@@ -245,6 +247,12 @@ aws elb describe-load-balancers --region "$AWS_REGION" \
 # Переконайтеся, що балансувальника цього Service вже немає.
 kubectl delete namespace lesson-7
 # Видаліть лише образи lesson-7-django (репозиторій захищений від видалення з образами):
+# Спочатку теги / manifest lists; потім решта untagged manifests (OCI attestations).
+tags=$(aws ecr list-images --repository-name lesson-7-django --filter tagStatus=TAGGED \
+  --query 'imageIds[].{imageTag:imageTag}' --output json)
+if [ "$tags" != '[]' ]; then
+  aws ecr batch-delete-image --repository-name lesson-7-django --image-ids "$tags"
+fi
 images=$(aws ecr list-images --repository-name lesson-7-django --query imageIds --output json)
 if [ "$images" != '[]' ]; then
   aws ecr batch-delete-image --repository-name lesson-7-django --image-ids "$images"

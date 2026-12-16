@@ -3,6 +3,9 @@
 Поточна робота: **[lesson-7/](lesson-7/README.md)** — EKS у мережі ДЗ5,
 ECR з Django-образом, Helm-чарт із Deployment, LoadBalancer, ConfigMap та HPA 2–6 / CPU 70%.
 
+Перевірено в AWS 16.12.2026: HPA **2 → 6 → 2**, публічний HTTP smoke test успішний.
+Після перевірки всі 45 ресурсів стенда видалено; результати та скриншоти збережено.
+
 - [Документація та команди](lesson-7/README.md)
 - [Результати перевірки](lesson-7/VERIFICATION.md)
 - [Гілка для здачі lesson-7](https://github.com/dezzlly/linux-administration-homework/tree/lesson-7)

@@ -30,7 +30,8 @@ spec:
         limits: {cpu: '1', memory: 256Mi}
     - name: kaniko
       image: gcr.io/kaniko-project/executor:v1.23.2-debug
-      command: [/busybox/sh, -c, 'sleep 86400']
+      command: [/busybox/cat]
+      tty: true
       securityContext: {runAsUser: 0}
       env:
         - {name: PATH, value: '/busybox:/kaniko:/usr/local/bin:/usr/bin:/bin'}

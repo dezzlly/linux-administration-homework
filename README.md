@@ -1,3 +1,16 @@
+# Домашнє завдання №5 — IaC (Terraform)
+
+Поточна робота знаходиться в **[lesson-5/](lesson-5/README.md)**:
+S3 + DynamoDB backend, VPC з публічними/приватними підмережами та NAT, ECR.
+
+- [Код і документація ДЗ5](lesson-5/README.md)
+- [Гілка для здачі lesson-5](https://github.com/dezzlly/linux-administration-homework/tree/lesson-5)
+- Попередні роботи: [lesson-4](https://github.com/dezzlly/linux-administration-homework/tree/lesson-4), [lesson-3](https://github.com/dezzlly/linux-administration-homework/tree/lesson-3).
+
+Файли попередніх завдань збережено нижче та в репозиторії.
+
+---
+
 # Домашнє завдання №4 — Docker 🐳
 
 Гілка для здачі: [`lesson-4`](https://github.com/dezzlly/linux-administration-homework/tree/lesson-4).

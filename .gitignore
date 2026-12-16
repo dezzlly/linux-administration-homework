@@ -4,3 +4,12 @@ __pycache__/
 .env
 *.py[cod]
 staticfiles/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+*.auto.tfvars
+backend.hcl
+backend.tf.disabled
+crash.log

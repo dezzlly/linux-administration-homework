@@ -9,3 +9,10 @@ __pycache__
 *.zip
 staticfiles
 docs
+lesson-5
+**/.terraform
+**/*.tfstate*
+**/*.tfplan
+**/backend.hcl
+**/terraform.tfvars
+**/*.auto.tfvars

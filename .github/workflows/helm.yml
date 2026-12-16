@@ -1,0 +1,31 @@
+name: Verify Helm homework
+on:
+  push:
+    branches: [lesson-7]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: lesson-7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.14.9
+      - uses: azure/setup-helm@v4.3.0
+        with:
+          version: v3.17.3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false -lockfile=readonly
+      - run: terraform validate -no-color
+      - run: terraform test -no-color
+      - run: terraform -chdir=bootstrap init -input=false -lockfile=readonly
+      - run: terraform -chdir=bootstrap validate -no-color
+      - run: helm lint charts/django-app --set image.repository=example/django --set-string image.tag=test
+      - run: python3 -m pip install PyYAML==6.0.3
+      - run: python3 scripts/check-chart.py

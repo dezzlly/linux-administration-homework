@@ -1,3 +1,13 @@
+# Домашнє завдання №7 — Вивчення Helm
+
+Поточна робота: **[lesson-7/](lesson-7/README.md)** — EKS у мережі ДЗ5,
+ECR з Django-образом, Helm-чарт із Deployment, LoadBalancer, ConfigMap та HPA 2–6 / CPU 70%.
+
+- [Документація та команди](lesson-7/README.md)
+- [Результати перевірки](lesson-7/VERIFICATION.md)
+- [Гілка для здачі lesson-7](https://github.com/dezzlly/linux-administration-homework/tree/lesson-7)
+
+---
 # Домашнє завдання №5 — IaC (Terraform)
 
 Поточна робота знаходиться в **[lesson-5/](lesson-5/README.md)**:

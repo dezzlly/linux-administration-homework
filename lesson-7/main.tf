@@ -1,0 +1,37 @@
+terraform {
+  required_version = "~> 1.14.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+  default_tags {
+    tags = { Project = "lesson-7", ManagedBy = "Terraform", Owner = "dezzlly" }
+  }
+}
+
+module "vpc" {
+  source       = "./modules/vpc"
+  vpc_name     = var.existing_vpc_name
+  cluster_name = var.cluster_name
+}
+
+module "ecr" {
+  source = "./modules/ecr"
+  name   = "${var.cluster_name}-django"
+}
+
+module "eks" {
+  source              = "./modules/eks"
+  cluster_name        = var.cluster_name
+  kubernetes_version  = var.kubernetes_version
+  vpc_id              = module.vpc.vpc_id
+  private_subnet_ids  = module.vpc.private_subnet_ids
+  public_access_cidrs = var.public_access_cidrs
+  instance_types      = var.instance_types
+}

@@ -1,0 +1,60 @@
+replicaCount: 2
+image:
+  repository: "" # terraform output -raw ecr_repository_url
+  tag: "" # unique immutable tag, for example the Git commit
+  pullPolicy: IfNotPresent
+service:
+  type: LoadBalancer
+  port: 80
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
+config:
+  DJANGO_DEBUG: "0"
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,.elb.amazonaws.com"
+  POSTGRES_DB: "docker_homework"
+  POSTGRES_USER: "django"
+  POSTGRES_PORT: "5432"
+  # POSTGRES_HOST is generated from the release name in configmap.yaml.
+existingSecret: django-secrets # DJANGO_SECRET_KEY and POSTGRES_PASSWORD
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+nginx:
+  image: nginx:stable-alpine
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+  scaleDownStabilizationSeconds: 60
+postgres:
+  image: postgres:17-alpine
+  # Demo only: emptyDir is lost when the database pod is replaced.
+  # Set an existing, bound PVC for durable storage (provision separately).
+  existingClaim: ""
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+ingress:
+  enabled: false
+  className: nginx
+  host: ""
+  path: /
+  pathType: Prefix
+  tls: true
+  clusterIssuer: letsencrypt-prod

@@ -43,7 +43,7 @@ module "aurora_postgres" {
   instance_class          = "db.t4g.medium"
   deletion_protection     = false
   skip_final_snapshot     = true
-  backup_retention_period = 0
+  backup_retention_period = 1
   apply_immediately       = true
 }
 output "aurora_postgres" { value = module.aurora_postgres }
@@ -58,7 +58,7 @@ module "rds_mysql" {
   instance_class          = "db.t4g.micro"
   deletion_protection     = false
   skip_final_snapshot     = true
-  backup_retention_period = 1
+  backup_retention_period = 0
   apply_immediately       = true
 }
 output "rds_mysql" { value = module.rds_mysql }

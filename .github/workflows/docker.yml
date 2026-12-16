@@ -1,0 +1,43 @@
+name: Verify Docker homework
+
+on:
+  push:
+    branches: [lesson-4]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and start all three services
+        run: |
+          docker compose config --quiet
+          docker compose up --build --detach --wait --wait-timeout 180
+      - name: Check Django, migrations, Nginx and application tests
+        run: |
+          docker compose exec -T nginx nginx -t
+          docker compose exec -T web python manage.py check
+          docker compose exec -T web python manage.py makemigrations --check --dry-run
+          docker compose exec -T web python manage.py test --verbosity 2
+      - name: Test HTTP traffic through Nginx
+        run: python3 scripts/smoke_test.py
+      - name: Verify database volume survives container recreation
+        run: |
+          docker compose exec -T web python manage.py shell -c "from notes.models import Note; Note.objects.create(text='volume-persistence-check')"
+          docker compose down
+          docker compose up --detach --wait --wait-timeout 180
+          docker compose exec -T web python manage.py shell -c "from notes.models import Note; assert Note.objects.filter(text='volume-persistence-check').exists()"
+          python3 scripts/smoke_test.py
+      - name: Show diagnostics
+        if: always()
+        run: |
+          docker compose ps
+          docker compose logs --no-color --tail 100
+      - name: Clean up test resources
+        if: always()
+        run: docker compose down --volumes

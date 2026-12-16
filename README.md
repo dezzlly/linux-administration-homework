@@ -1,79 +1,144 @@
-# Домашнє завдання №3 — Linux адміністрування
+# Домашнє завдання №4 — Docker 🐳
 
-Гілка для здачі: [`lesson-3`](https://github.com/dezzlly/linux-administration-homework/tree/lesson-3).
+Гілка для здачі: [`lesson-4`](https://github.com/dezzlly/linux-administration-homework/tree/lesson-4).
 
-`install_dev_tools.sh` автоматично встановлює Docker Engine, Docker Compose,
-Python 3.9+ та Django через pip. Перед установленням скрипт перевіряє наявність
-інструментів, а наприкінці виводить їхні версії та перевіряє доступність Docker daemon.
+**Docker Notes** — Django-застосунок для збереження нотаток у PostgreSQL.
+Усі три сервіси запускаються через Docker Compose; запити приймає Nginx.
+
+```text
+http://localhost:80 → nginx:80 → web:8000 (Django / Gunicorn) → db:5432 (PostgreSQL)
+```
+
+## Склад проєкту
+
+| Файл / каталог | Призначення |
+| --- | --- |
+| `Dockerfile` | Python 3.12, залежності з requirements.txt, Gunicorn від окремого користувача |
+| `docker-compose.yml` | Сервіси `web`, `db`, `nginx`, healthcheck, мережа й постійні томи |
+| `nginx/nginx.conf` | Проксіювання запитів до Django та видача статичних файлів |
+| `entrypoint.sh` | Міграції, збір статичних файлів і запуск сервера |
+| `config/` | Налаштування Django, PostgreSQL та маршрути |
+| `notes/` | Модель, міграція, форма нотаток, шаблон і тести |
+| `.env.example` | Приклад необов'язкових локальних налаштувань |
+| `scripts/smoke_test.py` | HTTP-перевірка Nginx, бази, форми з CSRF і статичних файлів |
+| `.github/workflows/docker.yml` | Перевірка всього стека в GitHub Actions |
+
+`web` має мережевий псевдонім `django`, тому `proxy_pass http://django:8000`
+працює, як у прикладі завдання. Nginx передає Host та заголовки IP клієнта.
+Для Host використано `$http_host`, щоб також зберігати порт при зміні `HTTP_PORT`.
+На комп'ютер опубліковано лише порт Nginx, прив'язаний до `127.0.0.1`.
+PostgreSQL і Gunicorn доступні всередині мережі Compose.
 
 ## Запуск
 
-Потрібні Ubuntu / Debian, доступ до інтернету та користувач із правами sudo
-(або root). Рекомендовано Ubuntu 22.04 / 24.04 або Debian 12 / 13.
-Для старіших систем стандартний Python у репозиторіях має бути не нижче 3.9.
+Потрібні Git і Docker Engine з Docker Compose v2+ або Docker Desktop
+у режимі Linux containers. Локально встановлювати Python чи PostgreSQL не потрібно.
 
 ```bash
-git clone --branch lesson-3 https://github.com/dezzlly/linux-administration-homework.git
+git clone --branch lesson-4 https://github.com/dezzlly/linux-administration-homework.git
 cd linux-administration-homework
-chmod u+x install_dev_tools.sh
-./install_dev_tools.sh
+docker-compose up -d --build
 ```
 
-Запускайте скрипт від свого звичайного користувача: sudo запитується лише
-для системних операцій. Від root запуск також підтримується; Django тоді буде
-встановлено в домашній каталог root.
-
-Docker і Compose встановлюються через офіційний APT-репозиторій Docker.
-Наявний Docker не перевстановлюється. Якщо Docker встановлено пакетом `docker.io`,
-відсутній Compose додається з репозиторію дистрибутива (`docker-compose-v2`
-або `docker-compose`). Підтримуються команди `docker compose` і `docker-compose`.
-Конфліктні пакети скрипт автоматично не видаляє.
-
-Якщо Django вже доступний у `python3`, його встановлення пропускається.
-Інакше використовується окреме віртуальне середовище `~/.venvs/dev-tools`.
-Це дозволяє встановити Django через pip без зміни системних Python-пакетів.
-pip обирає актуальну сумісну з установленим Python версію Django.
+Сучасний запис тієї самої команди:
 
 ```bash
-source ~/.venvs/dev-tools/bin/activate
-python -m django --version
-django-admin --version
+docker compose up -d --build
+docker compose ps
 ```
 
-За потреби шлях до середовища можна змінити:
+Перший запуск потребує завантаження образів і залежностей.
+Compose спочатку очікує готовності PostgreSQL, потім Django, далі запускає Nginx.
+Міграції й `collectstatic` виконуються автоматично.
 
-```bash
-DEV_TOOLS_VENV="$HOME/my-dev-tools" ./install_dev_tools.sh
+Відкрийте **[http://localhost](http://localhost)**, введіть нотатку й натисніть
+«Зберегти нотатку». Після перезавантаження сторінки вона залишиться у списку.
+Статус бази: **[http://localhost/health/](http://localhost/health/)**:
+
+```json
+{"status": "ok", "database": "postgresql"}
 ```
+
+Цей маршрут виконує `SELECT 1` у PostgreSQL; якщо база недоступна, повертає HTTP 503.
+
+За бажанням скопіюйте `.env.example` у `.env`. Без цього запуск також працює:
+Compose містить локальні навчальні значення за замовчуванням.
+Якщо порт 80 зайнятий, задайте `HTTP_PORT=8080` у `.env`, повторіть `docker compose up -d`
+і відкрийте `http://localhost:8080`. Ключ і пароль у прикладі призначені для локального ДЗ;
+перед зовнішнім розгортанням задайте власні секрети. `.env` виключено з Git та образу.
+Параметри `POSTGRES_*` ініціалізують базу на порожньому томі; зміна `.env`
+не змінює пароль уже створеного користувача PostgreSQL.
 
 ## Перевірка
 
 ```bash
-sudo docker version
-sudo docker run --rm hello-world
-docker compose version  # або docker-compose --version
-python3 --version
-~/.venvs/dev-tools/bin/python -m pip --version
-~/.venvs/dev-tools/bin/python -m django --version
-./install_dev_tools.sh  # повторний запуск пропускає встановлені інструменти
+docker compose up -d --wait
+docker compose exec nginx nginx -t
+docker compose exec web python manage.py check
+docker compose exec web python manage.py makemigrations --check --dry-run
+docker compose exec web python manage.py test --verbosity 2
+docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT version();"'
 ```
 
-Якщо використовується наявний системний Django, перевіряйте його командою
-`python3 -m django --version` замість шляху до віртуального середовища.
-Скрипт не додає користувача до групи `docker`; для доступу до daemon використовуйте sudo.
+Шість тестів перевіряють збереження й відображення нотатки, відхилення порожнього
+та задовгого тексту, екранування HTML, CSRF і відповіді health endpoint при
+доступній та недоступній базі. Тести використовують PostgreSQL.
 
-GitHub Actions (`.github/workflows/verify.yml`) перевіряє синтаксис Bash,
-ShellCheck, виконуваний біт, реальне встановлення у чистих Ubuntu 24.04 і Debian 12,
-запуск контейнера `hello-world` та повторний запуск без змін списків APT/pip-пакетів.
-Результати: [Actions](https://github.com/dezzlly/linux-administration-homework/actions).
+Додаткова перевірка з комп'ютера з Python 3.9+ (лише стандартна бібліотека):
 
-## Джерела
+```bash
+python scripts/smoke_test.py
+# Для іншого порту:
+python scripts/smoke_test.py --url http://localhost:8080
+```
 
-- [Docker Engine: Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
-- [Docker Engine: Debian](https://docs.docker.com/engine/install/debian/)
-- [Docker Compose plugin](https://docs.docker.com/compose/install/linux/)
-- [Django: встановлення](https://docs.djangoproject.com/en/stable/intro/install/)
+Вона надсилає запит через Nginx, перевіряє `/health/`, отримує CSRF cookie,
+зберігає унікальну нотатку через форму та перевіряє статичний CSS адмінпанелі.
+
+Для перевірки постійного зберігання додайте нотатку та перевідкрийте сторінку після:
+
+```bash
+docker compose down
+docker-compose up -d
+```
+
+Нотатка збережеться в іменованому томі `postgres_data`.
+Звичайний `down` видаляє контейнери й мережу, але залишає томи.
+`docker compose down --volumes` також **видаляє дані бази**.
+
+Логи та зупинка:
+
+```bash
+docker compose logs --tail 100 web db nginx
+docker compose down
+```
+
+За потреби створіть адміністратора:
+
+```bash
+docker compose exec web python manage.py createsuperuser
+```
+
+Адмінпанель: [http://localhost/admin/](http://localhost/admin/).
+
+## Автоматична перевірка
+
+[GitHub Actions](https://github.com/dezzlly/linux-administration-homework/actions/workflows/docker.yml)
+збирає образ і запускає три сервіси на Ubuntu, виконує тести Django та HTTP-перевірку.
+Окремо перевіряє, що запис у PostgreSQL зберігся після `down` і повторного `up`.
 
 ## Здача
 
-До LMS потрібно прикріпити архів `ДЗ3_Осипенко.zip` і посилання на гілку `lesson-3`.
+- Посилання: https://github.com/dezzlly/linux-administration-homework/tree/lesson-4
+- Архів робочих файлів: `ДЗ4_Осипенко.zip` (без `.git`, `.env`, кешів і даних БД).
+- Додайте посилання та ZIP у LMS і відправте на перевірку.
+
+Попереднє ДЗ доступне у [гілці lesson-3](https://github.com/dezzlly/linux-administration-homework/tree/lesson-3).
+Скрипт `install_dev_tools.sh` збережено з попереднього завдання; для запуску цього
+проєкту за наявності Docker його виконувати не потрібно.
+
+## Документація
+
+- [Django: PostgreSQL](https://docs.djangoproject.com/en/5.2/ref/databases/#postgresql-notes)
+- [Docker Compose: порядок запуску та healthcheck](https://docs.docker.com/compose/how-tos/startup-order/)
+- [PostgreSQL: офіційний Docker-образ](https://hub.docker.com/_/postgres)

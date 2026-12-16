@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker Notes — ДЗ4</title>
+  <style>
+    body { margin: 0; background: #f1f5f9; color: #172033; font: 17px/1.6 system-ui, sans-serif; }
+    main { max-width: 720px; margin: 60px auto; padding: 30px; background: white; border-radius: 16px; }
+    h1 { margin-top: 0; color: #1257a6; }
+    label { display: block; font-weight: 600; }
+    input { box-sizing: border-box; width: 100%; padding: 12px; font: inherit; border: 1px solid #94a3b8; border-radius: 6px; }
+    button { padding: 12px 20px; border: 0; border-radius: 6px; color: white; background: #1257a6; font: inherit; cursor: pointer; }
+    li { padding: 12px 0; border-bottom: 1px solid #e2e8f0; overflow-wrap: anywhere; }
+    time { display: block; color: #64748b; font-size: 13px; }
+    .errorlist { color: #b91c1c; }
+    @media (max-width: 780px) { main { margin: 20px; padding: 20px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Docker Notes 🐳</h1>
+  <p>Домашнє завдання №4: Django + PostgreSQL + Nginx у Docker.</p>
+  <p>Додайте нотатку, щоб перевірити збереження даних у PostgreSQL.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Зберегти нотатку</button>
+  </form>
+  <h2>Останні 20 нотаток</h2>
+  <ul>
+    {% for note in notes %}
+    <li>{{ note.text }}<time datetime="{{ note.created_at|date:'c' }}">{{ note.created_at|date:"d.m.Y H:i" }}</time></li>
+    {% empty %}
+    <li>Нотаток поки немає.</li>
+    {% endfor %}
+  </ul>
+  <p><a href="{% url 'health' %}">Перевірити підключення до бази даних</a></p>
+</main>
+</body>
+</html>

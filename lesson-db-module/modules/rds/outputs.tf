@@ -39,11 +39,11 @@ output "cluster_parameter_group_name" {
   description = "Aurora cluster parameter group, інакше null."
 }
 output "db_instance_id" {
-  value       = var.use_aurora ? null : aws_db_instance.this[0].id
-  description = "RDS instance ID, інакше null."
+  value       = var.use_aurora ? null : aws_db_instance.this[0].identifier
+  description = "RDS DBInstanceIdentifier для AWS API, інакше null."
 }
 output "cluster_id" {
-  value       = var.use_aurora ? aws_rds_cluster.this[0].id : null
+  value       = var.use_aurora ? aws_rds_cluster.this[0].cluster_identifier : null
   description = "Aurora cluster ID, інакше null."
 }
 output "master_user_secret_arn" {

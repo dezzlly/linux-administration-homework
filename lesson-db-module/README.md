@@ -155,7 +155,9 @@ Root додатково приймає `aws_region` (string, `us-west-2`) та `
 `endpoint`, `reader_endpoint`, `port`, `engine`, `engine_version`, `database_name`,
 `security_group_id`, `subnet_group_name`, `parameter_group_name`,
 `cluster_parameter_group_name`, `db_instance_id`, `cluster_id`, `master_user_secret_arn`;
-root додатково виводить `vpc_id`. Непридатні поточному режиму ID повертають null.
+root додатково виводить `vpc_id`. `db_instance_id` містить AWS DBInstanceIdentifier,
+`cluster_id` — DBClusterIdentifier; внутрішній RDS resource ID не використовується.
+Непридатні поточному режиму ID повертають null.
 Aurora endpoint використовуйте після завершення створення writer instance.
 
 Пароль генерує й обертає RDS через Secrets Manager. Terraform не приймає пароль

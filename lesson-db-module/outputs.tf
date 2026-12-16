@@ -40,7 +40,7 @@ output "cluster_parameter_group_name" {
 }
 output "db_instance_id" {
   value       = module.rds.db_instance_id
-  description = "RDS instance ID, інакше null."
+  description = "RDS DBInstanceIdentifier для AWS API, інакше null."
 }
 output "cluster_id" {
   value       = module.rds.cluster_id

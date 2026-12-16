@@ -38,7 +38,7 @@ run "rds_postgres" {
     error_message = "PostgreSQL defaults must contain all three required parameters."
   }
   assert {
-    condition     = output.cluster_id == null && output.reader_endpoint == null && aws_db_subnet_group.this.subnet_ids == toset(var.subnet_ids)
+    condition     = output.db_instance_id == var.name && output.cluster_id == null && output.reader_endpoint == null && aws_db_subnet_group.this.subnet_ids == toset(var.subnet_ids)
     error_message = "Mode-specific outputs and subnet group must follow RDS mode."
   }
 }

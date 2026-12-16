@@ -2,6 +2,7 @@ pipeline {
   agent {
     kubernetes {
       inheritFrom 'default'
+      serviceAccount 'jenkins-agent'
       defaultContainer 'git'
       yaml '''
 apiVersion: v1

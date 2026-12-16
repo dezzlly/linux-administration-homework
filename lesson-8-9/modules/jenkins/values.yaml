@@ -18,6 +18,7 @@ controller:
         secretKeyRef: {name: jenkins-github, key: token}
 agent:
   enabled: true
+  serviceAccount: jenkins-agent
 persistence:
   enabled: true
   storageClass: gp3

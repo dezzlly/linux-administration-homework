@@ -71,9 +71,11 @@ try:
     else:
         raise RuntimeError("Jenkins port-forward unavailable")
     if args.wait_next is None:
+        minimum = json.loads(request(job + "/api/json"))["nextBuildNumber"]
         crumb = json.loads(request("/crumbIssuer/api/json"))
         request(job + "/build", b"", {crumb["crumbRequestField"]: crumb["crumb"]})
-    minimum = (args.wait_next + 1) if args.wait_next is not None else 1
+    else:
+        minimum = args.wait_next + 1
     deadline = time.monotonic() + 2100
     while time.monotonic() < deadline:
         try:

@@ -140,7 +140,7 @@ aws rds describe-orderable-db-instance-options --engine aurora-postgresql --engi
 | `apply_immediately` | `bool` | `false` | Негайне застосування змін; може спричинити переривання. |
 | `kms_key_id` | `string` | `null` | KMS ARN/key для storage; null використовує AWS managed key. |
 | `allowed_cidr_blocks` | `list(string)` | `[]` | IPv4 CIDR клієнтів; за замовчуванням доступ не відкрито. |
-| `allowed_security_group_ids` | `set(string)` | `[]` | Security Group ID застосунків у тій самій VPC. |
+| `allowed_security_group_ids` | `list(string)` | `[]` | Security Group ID застосунків у тій самій VPC; підтримує ID, невідомі до apply. |
 | `parameters` | `map(object({ value = string, apply_method = optional(string, "pending-reboot") }))` | `{}` | Перевизначення/додавання instance parameters; merge із базовими значеннями. |
 | `cluster_parameters` | `map(object({ value = string, apply_method = optional(string, "pending-reboot") }))` | `{}` | Лише Aurora: cluster parameters для відповідного family. |
 | `tags` | `map(string)` | `{}` | Додаткові теги ресурсів. |

@@ -46,9 +46,10 @@ run "rds_mysql_multi_az" {
   command = plan
   module { source = "./modules/rds" }
   variables {
-    engine         = "mysql"
-    multi_az       = true
-    instance_class = "db.t4g.small"
+    engine                     = "mysql"
+    allowed_security_group_ids = ["sg-application"]
+    multi_az                   = true
+    instance_class             = "db.t4g.small"
   }
   override_data {
     target = data.aws_rds_engine_version.selected
@@ -57,6 +58,10 @@ run "rds_mysql_multi_az" {
   assert {
     condition     = aws_db_instance.this[0].engine == "mysql" && aws_db_instance.this[0].multi_az && aws_db_instance.this[0].instance_class == "db.t4g.small" && output.port == 3306 && aws_db_parameter_group.this.family == "mysql8.0"
     error_message = "MySQL engine, family, class, port and Multi-AZ must follow inputs."
+  }
+  assert {
+    condition     = length(aws_vpc_security_group_ingress_rule.client) == 1 && aws_vpc_security_group_ingress_rule.client[0].referenced_security_group_id == "sg-application" && aws_vpc_security_group_ingress_rule.client[0].from_port == 3306
+    error_message = "Application SG must be allowed only on the selected engine port."
   }
   assert {
     condition     = !contains([for p in aws_db_parameter_group.this.parameter : p.name], "work_mem") && !contains([for p in aws_db_parameter_group.this.parameter : p.name], "log_statement")

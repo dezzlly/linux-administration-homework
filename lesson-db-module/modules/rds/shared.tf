@@ -49,9 +49,9 @@ resource "aws_vpc_security_group_ingress_rule" "cidr" {
   description       = "Database client subnet"
 }
 resource "aws_vpc_security_group_ingress_rule" "client" {
-  for_each                     = var.allowed_security_group_ids
+  count                        = length(var.allowed_security_group_ids)
   security_group_id            = aws_security_group.this.id
-  referenced_security_group_id = each.value
+  referenced_security_group_id = var.allowed_security_group_ids[count.index]
   from_port                    = local.port
   to_port                      = local.port
   ip_protocol                  = "tcp"

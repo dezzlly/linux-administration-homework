@@ -165,7 +165,7 @@ variable "allowed_cidr_blocks" {
 }
 
 variable "allowed_security_group_ids" {
-  type        = set(string)
+  type        = list(string)
   description = "Security Group ID застосунків у тій самій VPC."
   default     = []
 }

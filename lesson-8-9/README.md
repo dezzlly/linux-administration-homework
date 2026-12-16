@@ -44,7 +44,7 @@ lesson-8-9/
 ├── Jenkinsfile
 ├── scripts/                                      # Секрети, values updater, перевірки
 ├── tests/infrastructure.tftest.hcl
-└── local/                                        # Додатковий стенд kind без EBS
+└── README.md
 ```
 
 У прикладі умови `argo_cd/jenkins.tf` описував Jenkins помилково: тут файл
@@ -250,6 +250,18 @@ python3 ../scripts/smoke_test.py --url "http://$lb"
 ConfigMap містить лише несекретні параметри, Secret підключено через `envFrom`.
 Init container серіалізує міграції PostgreSQL advisory lock та збирає статику;
 Nginx видає її зі спільного volume. HPA масштабує web від 2 до 6 подів за CPU 70%.
+
+Для збирання машинозчитуваних доказів можна виконати з цього каталогу:
+
+```bash
+python3 scripts/verify-live.py --output evidence
+# Для перевірки автоматичного запуску після нового source commit:
+# python3 scripts/verify-live.py --wait-next PREVIOUS_BUILD_NUMBER --output evidence/second
+```
+
+Скрипт використовує поточний kubectl context, тимчасовий localhost port-forward,
+порівнює digest ECR, GitOps revision та реальний Deployment, перевіряє PVC Jenkins
+і виконує HTTP smoke test. Створює JSON-звіт та Jenkins console log без паролів.
 
 ## Перевірки без AWS
 

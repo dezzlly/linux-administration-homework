@@ -27,11 +27,13 @@ module "ecr" {
 }
 
 module "eks" {
-  source              = "./modules/eks"
-  cluster_name        = var.cluster_name
-  kubernetes_version  = var.kubernetes_version
-  vpc_id              = module.vpc.vpc_id
-  private_subnet_ids  = module.vpc.private_subnet_ids
-  public_access_cidrs = var.public_access_cidrs
-  instance_types      = var.instance_types
+  source                    = "./modules/eks"
+  cluster_name              = var.cluster_name
+  kubernetes_version        = var.kubernetes_version
+  vpc_id                    = module.vpc.vpc_id
+  private_subnet_ids        = module.vpc.private_subnet_ids
+  public_access_cidrs       = var.public_access_cidrs
+  instance_types            = var.instance_types
+  existing_cluster_role_arn = var.existing_cluster_role_arn
+  existing_node_role_arn    = var.existing_node_role_arn
 }

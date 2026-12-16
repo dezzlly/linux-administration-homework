@@ -16,3 +16,11 @@ variable "public_access_cidrs" {
 variable "instance_types" {
   type = list(string)
 }
+variable "existing_cluster_role_arn" {
+  type    = string
+  default = null
+}
+variable "existing_node_role_arn" {
+  type    = string
+  default = null
+}

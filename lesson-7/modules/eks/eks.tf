@@ -1,19 +1,21 @@
 resource "aws_iam_role" "cluster" {
-  name = "${var.cluster_name}-eks-cluster"
+  count = var.existing_cluster_role_arn == null ? 1 : 0
+  name  = "${var.cluster_name}-eks-cluster"
   assume_role_policy = jsonencode({
     Version   = "2012-10-17"
     Statement = [{ Effect = "Allow", Principal = { Service = "eks.amazonaws.com" }, Action = "sts:AssumeRole" }]
   })
 }
 resource "aws_iam_role_policy_attachment" "cluster" {
-  role       = aws_iam_role.cluster.name
+  count      = var.existing_cluster_role_arn == null ? 1 : 0
+  role       = aws_iam_role.cluster[0].name
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
 }
 
 resource "aws_eks_cluster" "this" {
   name     = var.cluster_name
   version  = var.kubernetes_version
-  role_arn = aws_iam_role.cluster.arn
+  role_arn = var.existing_cluster_role_arn != null ? var.existing_cluster_role_arn : aws_iam_role.cluster[0].arn
   access_config {
     authentication_mode                         = "API_AND_CONFIG_MAP"
     bootstrap_cluster_creator_admin_permissions = true
@@ -31,26 +33,27 @@ resource "aws_eks_cluster" "this" {
 }
 
 resource "aws_iam_role" "nodes" {
-  name = "${var.cluster_name}-eks-nodes"
+  count = var.existing_node_role_arn == null ? 1 : 0
+  name  = "${var.cluster_name}-eks-nodes"
   assume_role_policy = jsonencode({
     Version   = "2012-10-17"
     Statement = [{ Effect = "Allow", Principal = { Service = "ec2.amazonaws.com" }, Action = "sts:AssumeRole" }]
   })
 }
 resource "aws_iam_role_policy_attachment" "nodes" {
-  for_each = toset([
+  for_each = var.existing_node_role_arn == null ? toset([
     "AmazonEKSWorkerNodePolicy",
     "AmazonEKS_CNI_Policy",
     "AmazonEC2ContainerRegistryReadOnly"
-  ])
-  role       = aws_iam_role.nodes.name
+  ]) : toset([])
+  role       = aws_iam_role.nodes[0].name
   policy_arn = "arn:aws:iam::aws:policy/${each.value}"
 }
 
 resource "aws_eks_node_group" "this" {
   cluster_name    = aws_eks_cluster.this.name
   node_group_name = "${var.cluster_name}-workers"
-  node_role_arn   = aws_iam_role.nodes.arn
+  node_role_arn   = var.existing_node_role_arn != null ? var.existing_node_role_arn : aws_iam_role.nodes[0].arn
   subnet_ids      = var.private_subnet_ids
   instance_types  = var.instance_types
   ami_type        = "AL2023_x86_64_STANDARD"

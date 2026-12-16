@@ -32,3 +32,13 @@ variable "instance_types" {
   type    = list(string)
   default = ["t3.medium"]
 }
+variable "existing_cluster_role_arn" {
+  description = "Optional pre-provisioned role trusted by eks.amazonaws.com; Terraform does not modify it."
+  type        = string
+  default     = null
+}
+variable "existing_node_role_arn" {
+  description = "Optional pre-provisioned EC2 node role with worker, CNI and ECR pull permissions."
+  type        = string
+  default     = null
+}

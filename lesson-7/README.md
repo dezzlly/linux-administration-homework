@@ -94,6 +94,10 @@ terraform -chdir=bootstrap output -raw backend_config > backend.hcl
 ```bash
 client_ip=$(curl -fsS https://checkip.amazonaws.com | tr -d '\n')
 export TF_VAR_public_access_cidrs="[\"$client_ip/32\"]"
+# У навчальному account без iam:CreateRole використайте готові ролі:
+# account=$(aws sts get-caller-identity --query Account --output text)
+# export TF_VAR_existing_cluster_role_arn="arn:aws:iam::$account:role/focc-eks-cluster-role"
+# export TF_VAR_existing_node_role_arn="arn:aws:iam::$account:role/focc-eks-managed-node-role"
 terraform init -backend-config=backend.hcl
 terraform plan -out=lesson-7.tfplan
 terraform apply lesson-7.tfplan
@@ -108,6 +112,13 @@ kubectl top nodes
 оновіть змінну й виконайте `terraform apply`. Доступ до Kubernetes отримує
 IAM principal, що створив кластер; для іншого principal потрібен EKS access entry.
 Не створюйте кластер під одним користувачем і не перевіряйте під іншим.
+
+Параметри `existing_cluster_role_arn` та `existing_node_role_arn` дають змогу
+використати попередньо налаштовані адміністратором ролі. У цьому режимі Terraform
+не створює, не змінює та не видаляє ролі або їхні policies; потрібен `iam:PassRole`.
+Роль кластера має довіряти `eks.amazonaws.com` і мати AmazonEKSClusterPolicy,
+роль nodes — `ec2.amazonaws.com`, AmazonEKSWorkerNodePolicy, AmazonEKS_CNI_Policy
+та ECR pull permissions. При `null` (за замовчуванням) модуль створює власні ролі.
 
 Add-ons `vpc-cni`, `kube-proxy`, `coredns`, `metrics-server` встановлює Terraform;
 версії підбираються AWS API для обраної версії Kubernetes. Увімкнено STANDARD

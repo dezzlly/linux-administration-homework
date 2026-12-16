@@ -63,6 +63,29 @@ run "ecr" {
     error_message = "Images need immutable tags and push scanning."
   }
 }
+run "preprovisioned_iam_roles" {
+  command = plan
+  module {
+    source = "./modules/eks"
+  }
+  variables {
+    cluster_name              = "lesson-7"
+    kubernetes_version        = "1.35"
+    vpc_id                    = "vpc-lesson5"
+    private_subnet_ids        = ["subnet-priv-a", "subnet-priv-b", "subnet-priv-c"]
+    instance_types            = ["t3.medium"]
+    existing_cluster_role_arn = "arn:aws:iam::123456789012:role/existing-cluster"
+    existing_node_role_arn    = "arn:aws:iam::123456789012:role/existing-nodes"
+  }
+  assert {
+    condition     = length(aws_iam_role.cluster) == 0 && length(aws_iam_role.nodes) == 0 && length(aws_iam_role_policy_attachment.nodes) == 0 && length(aws_iam_role_policy_attachment.cluster) == 0
+    error_message = "Pre-provisioned roles must not be created, modified or managed by this stack."
+  }
+  assert {
+    condition     = aws_eks_cluster.this.role_arn == var.existing_cluster_role_arn && aws_eks_node_group.this.node_role_arn == var.existing_node_role_arn
+    error_message = "EKS and nodes must use the provided role ARNs."
+  }
+}
 run "reject_open_api" {
   command = plan
   variables {

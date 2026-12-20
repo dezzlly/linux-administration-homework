@@ -1,0 +1,167 @@
+pipeline {
+  agent {
+    kubernetes {
+      inheritFrom 'default'
+      serviceAccount 'jenkins-agent'
+      defaultContainer 'git'
+      yaml '''
+apiVersion: v1
+kind: Pod
+spec:
+  serviceAccountName: jenkins-agent
+  securityContext:
+    fsGroup: 1000
+  containers:
+    - name: git
+      image: alpine/git:v2.49.1
+      command: [sh, -c, 'sleep 86400']
+      securityContext: {runAsUser: 1000, runAsGroup: 1000}
+      env:
+        - {name: HOME, value: /tmp}
+      resources:
+        requests: {cpu: 100m, memory: 128Mi}
+        limits: {cpu: '1', memory: 256Mi}
+    - name: python
+      image: python:3.12-alpine
+      command: [sh, -c, 'sleep 86400']
+      securityContext: {runAsUser: 1000, runAsGroup: 1000}
+      resources:
+        requests: {cpu: 100m, memory: 64Mi}
+        limits: {cpu: '1', memory: 256Mi}
+    - name: postgres
+      image: postgres:17-alpine
+      env:
+        - {name: POSTGRES_DB, value: ciapp}
+        - {name: POSTGRES_USER, value: django}
+        - {name: POSTGRES_PASSWORD, value: ephemeral-ci-only}
+      resources:
+        requests: {cpu: 100m, memory: 128Mi}
+        limits: {cpu: 500m, memory: 256Mi}
+    - name: kaniko
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug
+      command: [/busybox/cat]
+      tty: true
+      securityContext: {runAsUser: 0}
+      env:
+        - {name: PATH, value: '/busybox:/kaniko:/usr/local/bin:/usr/bin:/bin'}
+        - {name: AWS_SDK_LOAD_CONFIG, value: 'true'}
+        - {name: AWS_EC2_METADATA_DISABLED, value: 'true'}
+      resources:
+        requests: {cpu: 250m, memory: 512Mi}
+        limits: {cpu: '2', memory: 2Gi}
+      volumeMounts:
+        - {name: docker-config, mountPath: /kaniko/.docker}
+        - {name: ecr-token, mountPath: /kaniko/ecr-token, readOnly: true}
+  volumes:
+    - name: docker-config
+      emptyDir: {}
+    - name: ecr-token
+      secret:
+        secretName: kaniko-ecr-config
+        optional: true
+'''
+    }
+  }
+  options {
+    skipDefaultCheckout(true)
+    disableConcurrentBuilds()
+    timeout(time: 30, unit: 'MINUTES')
+    buildDiscarder(logRotator(numToKeepStr: '10'))
+    timestamps()
+  }
+  stages {
+    stage('Checkout Django') {
+      steps {
+        checkout scm
+        script {
+          env.SOURCE_COMMIT = sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
+          env.IMAGE_TAG = "${env.SOURCE_COMMIT.take(12)}-${env.BUILD_NUMBER}"
+          if (!env.ECR_REPOSITORY?.trim() || !env.GITOPS_REPO_URL?.trim() || !env.AWS_REGION?.trim()) {
+            error('Set ECR_REPOSITORY, GITOPS_REPO_URL and AWS_REGION via JCasC')
+          }
+        }
+      }
+    }
+    stage('Test Django') {
+      steps {
+        container('python') {
+          sh '''#!/bin/sh
+set -eu
+python -m pip install --quiet --target /tmp/python-deps -r Project/Django/requirements.txt
+export PYTHONPATH=/tmp/python-deps
+export DJANGO_SECRET_KEY=ephemeral-ci-only POSTGRES_DB=ciapp POSTGRES_USER=django
+export POSTGRES_PASSWORD=ephemeral-ci-only POSTGRES_HOST=127.0.0.1
+python Project/scripts/wait-database.py
+cd Project/Django
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test --verbosity 2
+'''
+        }
+      }
+    }
+    stage('Build and push ECR') {
+      steps {
+        container(name: 'kaniko', shell: '/busybox/sh') {
+          sh '''#!/busybox/sh
+set -eu
+if [ -f /kaniko/ecr-token/config.json ]; then
+  cp /kaniko/ecr-token/config.json /kaniko/.docker/config.json
+else
+  printf '%s' '{"credsStore":"ecr-login"}' > /kaniko/.docker/config.json
+fi
+/kaniko/executor --context "dir://$WORKSPACE/Project/Django" --dockerfile "$WORKSPACE/Project/Django/Dockerfile" \
+  --destination "$ECR_REPOSITORY:$IMAGE_TAG" \
+  --digest-file "$WORKSPACE/image-digest.txt" --cache=false
+'''
+        }
+        archiveArtifacts artifacts: 'image-digest.txt', fingerprint: true
+      }
+    }
+    stage('Update GitOps final-gitops') {
+      steps {
+        sh 'git clone --single-branch --branch final-gitops "$GITOPS_REPO_URL" gitops'
+        container('python') {
+          sh 'python Project/scripts/update-values.py gitops/Project/charts/django-app/values.yaml "$ECR_REPOSITORY" "$IMAGE_TAG"'
+        }
+        withCredentials([usernamePassword(credentialsId: 'gitops-github', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_TOKEN')]) {
+          sh '''#!/bin/sh
+set -eu
+set +x
+askpass=$(mktemp)
+trap 'rm -f "$askpass"' EXIT
+cat > "$askpass" <<'ASKPASS'
+#!/bin/sh
+case "$1" in
+  *Username*) printf '%s\n' "$GIT_USER" ;;
+  *Password*) printf '%s\n' "$GIT_TOKEN" ;;
+esac
+ASKPASS
+chmod 700 "$askpass"
+export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0
+cd gitops
+git config user.name "Jenkins CI"
+git config user.email "jenkins@users.noreply.github.com"
+git add Project/charts/django-app/values.yaml
+git commit -m "Deploy Django $IMAGE_TAG (source $SOURCE_COMMIT)"
+# Retry a competing commit without overwriting GitOps history.
+attempt=0
+until git push origin HEAD:final-gitops; do
+  attempt=$((attempt + 1))
+  [ "$attempt" -lt 3 ] || exit 1
+  git fetch origin final-gitops
+  git rebase origin/final-gitops
+done
+git rev-parse HEAD > ../gitops-commit.txt
+'''
+        }
+        archiveArtifacts artifacts: 'gitops-commit.txt', fingerprint: true
+      }
+    }
+  }
+  post {
+    success {
+      echo "Published ${env.ECR_REPOSITORY}:${env.IMAGE_TAG}. Argo CD will reconcile GitOps final-gitops automatically."
+    }
+  }
+}

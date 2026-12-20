@@ -1,0 +1,50 @@
+name: Verify final DevOps project
+on:
+  push:
+    branches: [final-project]
+    paths: ['Project/**', '.github/workflows/final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  infrastructure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: Project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.14.9
+      - uses: azure/setup-helm@v4.3.0
+        with:
+          version: v3.17.3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false -lockfile=readonly
+      - run: terraform validate -no-color
+      - run: terraform test -no-color
+      - run: terraform -chdir=bootstrap init -input=false -lockfile=readonly
+      - run: terraform -chdir=bootstrap validate -no-color
+      - run: terraform -chdir=platform init -backend=false -input=false -lockfile=readonly
+      - run: terraform -chdir=platform validate -no-color
+      - run: python3 -m pip install PyYAML==6.0.3
+      - run: helm lint charts/django-app && helm lint modules/argo_cd/charts
+      - run: python3 scripts/check-charts.py
+      - run: python3 scripts/check-monitoring.py
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HTTP_PORT: '8088'
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -p final-devops -f Project/Django/docker-compose.yaml up -d --build --wait
+      - run: docker compose -p final-devops -f Project/Django/docker-compose.yaml exec -T web python manage.py test --verbosity 2
+      - run: docker compose -p final-devops -f Project/Django/docker-compose.yaml exec -T web python manage.py makemigrations --check --dry-run
+      - run: python3 Project/scripts/smoke_test.py --url http://127.0.0.1:8088
+      - if: failure()
+        run: docker compose -p final-devops -f Project/Django/docker-compose.yaml logs --tail 100
+      - if: always()
+        run: docker compose -p final-devops -f Project/Django/docker-compose.yaml down --volumes

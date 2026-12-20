@@ -1,0 +1,5 @@
+bucket         = "dezzlly-final-project-state-ACCOUNT_ID-us-west-2"
+key            = "final-project/infrastructure.tfstate"
+region         = "us-west-2"
+dynamodb_table = "final-project-terraform-locks"
+encrypt        = true

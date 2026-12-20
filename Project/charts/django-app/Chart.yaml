@@ -1,0 +1,7 @@
+apiVersion: v2
+name: django-app
+description: Django Notes from lesson-4 on EKS, with ConfigMap and CPU autoscaling
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+kubeVersion: ">=1.30.0-0"

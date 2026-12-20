@@ -1,0 +1,10 @@
+applications:
+  - name: django-notes
+    repoURL: https://github.com/dezzlly/linux-administration-homework.git
+    targetRevision: final-gitops
+    path: Project/charts/django-app
+    namespace: final-project
+    releaseName: notes
+repositories:
+  - name: django-gitops
+    url: https://github.com/dezzlly/linux-administration-homework.git

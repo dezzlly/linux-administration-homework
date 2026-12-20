@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "django.fullname" . }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "django.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "django.selector" . | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+      initContainers:
+        - name: migrate-and-static
+          image: {{ include "django.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python", "/app/migrate.py"]
+          envFrom:
+            - configMapRef:
+                name: {{ include "django.fullname" . }}
+            - secretRef:
+                name: {{ required "Set existingSecret" .Values.existingSecret }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: static
+              mountPath: /app/staticfiles
+      containers:
+        - name: django
+          image: {{ include "django.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          # Bypass the Compose entrypoint: migrations ran under an advisory lock.
+          command: ["gunicorn"]
+          args: ["config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "1", "--access-logfile", "-", "--error-logfile", "-"]
+          ports:
+            - name: django
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: {{ include "django.fullname" . }}
+            - secretRef:
+                name: {{ .Values.existingSecret }}
+          startupProbe:
+            httpGet:
+              path: /health/
+              port: django
+              httpHeaders: [{name: Host, value: localhost}]
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health/
+              port: django
+              httpHeaders: [{name: Host, value: localhost}]
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: django
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+        - name: nginx
+          image: {{ .Values.nginx.image | quote }}
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health/
+              port: http
+              httpHeaders: [{name: Host, value: localhost}]
+          resources:
+            {{- toYaml .Values.nginx.resources | nindent 12 }}
+          volumeMounts:
+            - name: static
+              mountPath: /app/staticfiles
+              readOnly: true
+            - name: nginx
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+              readOnly: true
+      volumes:
+        - name: static
+          emptyDir: {}
+        - name: nginx
+          configMap:
+            name: {{ include "django.fullname" . }}-nginx

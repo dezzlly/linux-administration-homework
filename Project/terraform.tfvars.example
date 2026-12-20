@@ -1,0 +1,18 @@
+aws_region          = "us-west-2"
+cluster_name        = "final-project"
+kubernetes_version  = "1.35"
+public_access_cidrs = ["203.0.113.10/32"] # REPLACE with the public IP of your Terraform/kubectl client.
+instance_types      = ["t3.large"]
+node_count          = 3
+
+# Disposable training DB; destroy removes its data without a final snapshot.
+use_aurora             = false
+db_multi_az            = false
+db_deletion_protection = false
+db_skip_final_snapshot = true
+
+# Restricted training accounts only: provide PRE-EXISTING roles, never edit shared roles.
+# existing_cluster_role_arn = "arn:aws:iam::ACCOUNT:role/cluster-role"
+# existing_node_role_arn    = "arn:aws:iam::ACCOUNT:role/node-role"
+# existing_ebs_role_arn     = "arn:aws:iam::ACCOUNT:role/ebs-pod-identity-role"
+# ecr_token_auth            = true # Then run scripts/create-ecr-secret.py before the build; token lasts 12h.

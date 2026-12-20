@@ -1,0 +1,33 @@
+{{- if .Values.monitoring.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "django.fullname" . }}-dashboard
+  labels:
+    grafana_dashboard: "1"
+data:
+  django.json: |
+    {
+      "uid": "django-final", "title": "Django DevOps Final", "schemaVersion": 39,
+      "tags": ["django", "final-project"], "time": {"from": "now-30m", "to": "now"},
+      "refresh": "15s",
+      "panels": [
+        {"id": 1, "title": "HTTP requests / second", "type": "timeseries",
+         "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+         "datasource": {"type": "prometheus", "uid": "prometheus"},
+         "targets": [{"refId": "A", "expr": "sum(rate(django_http_requests_total{namespace=\"final-project\"}[2m]))"}]},
+        {"id": 2, "title": "HTTP p95 latency (seconds)", "type": "timeseries",
+         "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+         "datasource": {"type": "prometheus", "uid": "prometheus"},
+         "targets": [{"refId": "A", "expr": "histogram_quantile(0.95, sum by (le) (rate(django_http_request_duration_seconds_bucket{namespace=\"final-project\"}[2m])))"}]},
+        {"id": 3, "title": "Django replicas", "type": "timeseries",
+         "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+         "datasource": {"type": "prometheus", "uid": "prometheus"},
+         "targets": [{"refId": "A", "expr": "kube_deployment_status_replicas_available{namespace=\"final-project\",deployment=\"notes-django-app\"}"}]},
+        {"id": 4, "title": "Pod memory (bytes)", "type": "timeseries",
+         "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+         "datasource": {"type": "prometheus", "uid": "prometheus"},
+         "targets": [{"refId": "A", "expr": "sum by (pod) (container_memory_working_set_bytes{namespace=\"final-project\",container=\"django\"})"}]}
+      ]
+    }
+{{- end }}

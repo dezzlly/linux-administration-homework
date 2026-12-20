@@ -18,3 +18,5 @@ crash.log
 **/tfplan
 **/backend.hcl
 **/crash.log
+**/terraform.tfvars.json
+**/platform-backend.hcl

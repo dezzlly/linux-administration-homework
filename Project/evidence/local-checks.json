@@ -1,0 +1,68 @@
+{
+  "started_utc": "2026-12-20T16:22:13.511063+00:00",
+  "aws_deployed": false,
+  "checks": [
+    {
+      "command": "terraform.exe fmt -check -recursive",
+      "exit_code": 0
+    },
+    {
+      "command": "terraform.exe init -backend=false -input=false -lockfile=readonly",
+      "exit_code": 0
+    },
+    {
+      "command": "terraform.exe validate -no-color",
+      "exit_code": 0
+    },
+    {
+      "command": "terraform.exe test -no-color",
+      "exit_code": 0
+    },
+    {
+      "command": "terraform.exe -chdir=bootstrap init -input=false -lockfile=readonly",
+      "exit_code": 0
+    },
+    {
+      "command": "terraform.exe -chdir=bootstrap validate -no-color",
+      "exit_code": 0
+    },
+    {
+      "command": "terraform.exe -chdir=platform init -backend=false -input=false -lockfile=readonly",
+      "exit_code": 0
+    },
+    {
+      "command": "terraform.exe -chdir=platform validate -no-color",
+      "exit_code": 0
+    },
+    {
+      "command": "helm.exe lint charts/django-app",
+      "exit_code": 0
+    },
+    {
+      "command": "helm.exe lint modules/argo_cd/charts",
+      "exit_code": 0
+    },
+    {
+      "command": "python.exe scripts/check-charts.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python.exe scripts/check-monitoring.py --chart C:/Users/dezzl/Documents/ChatGPT/CD/.checks/helm-tools/kube-prometheus-stack-96.9.1.tgz",
+      "exit_code": 0
+    },
+    {
+      "command": "docker compose -p final-devops -f Django/docker-compose.yaml exec -T web python manage.py test --verbosity 2",
+      "exit_code": 0
+    },
+    {
+      "command": "docker compose -p final-devops -f Django/docker-compose.yaml exec -T web python manage.py makemigrations --check --dry-run",
+      "exit_code": 0
+    },
+    {
+      "command": "python.exe scripts/smoke_test.py --url http://127.0.0.1:8088",
+      "exit_code": 0
+    }
+  ],
+  "success": true,
+  "finished_utc": "2026-12-20T16:22:55.675955+00:00"
+}

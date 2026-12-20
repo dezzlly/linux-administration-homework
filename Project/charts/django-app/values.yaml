@@ -1,0 +1,53 @@
+replicaCount: 2
+image:
+  repository: "example.invalid/final-project-django" # terraform output -raw ecr_repository_url
+  tag: "awaiting-ci" # unique immutable tag, for example the Git commit
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 80
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
+config:
+  DJANGO_DEBUG: "0"
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,.elb.amazonaws.com"
+  POSTGRES_DB: "djangoappdb"
+  POSTGRES_USER: "djangoapp"
+  POSTGRES_PORT: "5432"
+  POSTGRES_HOST: "set-by-terraform"
+  POSTGRES_SSLMODE: "require"
+existingSecret: django-secrets # DJANGO_SECRET_KEY and POSTGRES_PASSWORD
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+nginx:
+  image: nginx:stable-alpine
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+  scaleDownStabilizationSeconds: 60
+ingress:
+  enabled: false
+  className: nginx
+  host: ""
+  path: /
+  pathType: Prefix
+  tls: true
+  clusterIssuer: letsencrypt-prod
+
+monitoring:
+  enabled: true
+  release: monitoring

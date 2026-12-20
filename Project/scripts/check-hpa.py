@@ -52,4 +52,3 @@ else:
 with open("hpa-observations.json", "w", encoding="utf-8") as output:
     json.dump({"scale_up": True, "scale_down": True, "samples": samples}, output, indent=2)
 print("PASS: real metrics-driven scale-up and scale-down")
-

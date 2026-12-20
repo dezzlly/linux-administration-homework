@@ -28,6 +28,14 @@ AWS Console також перенаправила на Sign-In. Нових AWS �
 Фактичні exit codes та виводи команд:
 [local-checks.json](evidence/local-checks.json), [local-checks.txt](evidence/local-checks.txt).
 
+GitHub Actions на Ubuntu також **успішно завершено**:
+[run 50649847347](https://github.com/dezzlly/linux-administration-homework/actions/runs/50649847347),
+обидва jobs `infrastructure` та `application` мають conclusion `success`.
+Перевірений код: commit `6f1e1fce7e0bba14d85cddd0a024f8e2f7119939`.
+Подальший commit змінює лише цей звіт, докази й кінцеві порожні рядки.
+Машиночитаний підсумок: [github-actions.json](evidence/github-actions.json).
+Локальні Compose containers, network і обидва тестові volumes видалено після перевірки.
+
 Відтворення: з кореня repo запустіть Compose з `HTTP_PORT=8088`, потім
 `python Project/scripts/verify-local.py --compose`.
 Без Compose: `python Project/scripts/verify-local.py`.

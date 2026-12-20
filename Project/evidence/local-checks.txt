@@ -151,4 +151,3 @@ $ python.exe scripts/smoke_test.py --url http://127.0.0.1:8088
 PASS: Nginx proxy, PostgreSQL health, CSRF form, saved note, static files
 
 Exit: 0
-

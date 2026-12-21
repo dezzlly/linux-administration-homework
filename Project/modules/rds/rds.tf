@@ -28,6 +28,7 @@ resource "aws_db_instance" "this" {
   apply_immediately               = var.apply_immediately
   auto_minor_version_upgrade      = true
   allow_major_version_upgrade     = false
-  enabled_cloudwatch_logs_exports = var.engine == "postgres" ? ["postgresql", "upgrade"] : ["error", "slowquery"]
+  enabled_cloudwatch_logs_exports = local.cloudwatch_log_types
   tags                            = var.tags
+  depends_on                      = [aws_cloudwatch_log_group.database]
 }

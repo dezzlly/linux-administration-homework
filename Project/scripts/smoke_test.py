@@ -17,7 +17,7 @@ with client.open(base_url + "/health/", timeout=10) as response:
     assert response.headers.get("Server", "").startswith("nginx"), "Expected Nginx"
     assert json.load(response) == {"status": "ok", "database": "postgresql"}
 with client.open(base_url + "/", timeout=10) as response:
-    assert "Docker Notes" in response.read().decode()
+    assert "<form" in response.read().decode(), "Application form must be rendered"
 token = next(cookie.value for cookie in cookies if cookie.name == "csrftoken")
 text = "Docker smoke test " + uuid.uuid4().hex
 request = urllib.request.Request(

@@ -20,8 +20,9 @@ resource "aws_rds_cluster" "this" {
   final_snapshot_identifier       = var.final_snapshot_identifier
   copy_tags_to_snapshot           = true
   apply_immediately               = var.apply_immediately
-  enabled_cloudwatch_logs_exports = var.engine == "postgres" ? ["postgresql"] : ["error", "slowquery"]
+  enabled_cloudwatch_logs_exports = local.cloudwatch_log_types
   tags                            = var.tags
+  depends_on                      = [aws_cloudwatch_log_group.database]
 }
 # AWS makes the first cluster instance the initial writer. Failover may later change roles.
 resource "aws_rds_cluster_instance" "writer" {

@@ -1,13 +1,22 @@
 {
-  "verified_date": "2026-12-20",
+  "verified_date": "2026-12-21",
   "repository": "dezzlly/linux-administration-homework",
-  "code_commit": "6f1e1fce7e0bba14d85cddd0a024f8e2f7119939",
-  "workflow_run_id": 50649847347,
-  "workflow_url": "https://github.com/dezzlly/linux-administration-homework/actions/runs/50649847347",
+  "code_commit": "20dbbfd94144fbd04c15703119319e9112202196",
+  "workflow_run_id": 50740605969,
+  "workflow_url": "https://github.com/dezzlly/linux-administration-homework/actions/runs/50740605969",
   "jobs": [
-    {"id": 156288691119, "name": "infrastructure", "status": "completed", "conclusion": "success"},
-    {"id": 156288691431, "name": "application", "status": "completed", "conclusion": "success"}
+    {
+      "id": 156574667665,
+      "name": "infrastructure",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 156574667957,
+      "name": "application",
+      "status": "completed",
+      "conclusion": "success"
+    }
   ],
-  "aws_deployed": false,
-  "local_compose_cleanup": "Containers, network and both final-devops volumes removed"
+  "aws_deployed_and_destroyed": true
 }

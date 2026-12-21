@@ -1,0 +1,14 @@
+Forwarding from 127.0.0.1:19090 -> 9090
+Handling connection for 19090
+Forwarding from 127.0.0.1:13000 -> 3000
+Handling connection for 13000
+Forwarding from 127.0.0.1:18081 -> 8080
+Handling connection for 18081
+Handling connection for 19090
+Handling connection for 19090
+Handling connection for 19090
+Handling connection for 13000
+Handling connection for 13000
+Handling connection for 13000
+Handling connection for 18081
+E1221 06:05:15.793077    1785 portforward.go:404] "Unhandled Error" err="error copying from local connection to remote stream: writeto tcp4 127.0.0.1:18081->127.0.0.1:49314: read tcp4 127.0.0.1:18081->127.0.0.1:49314: read: connection reset by peer"

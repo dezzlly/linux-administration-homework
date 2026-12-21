@@ -1,0 +1,159 @@
+{
+  "started_utc": "2026-12-21T05:34:18.254218+00:00",
+  "source_commit": "68265b8572fbf900982a17880eceb67573393cf9",
+  "region": "us-west-2",
+  "checks": {
+    "correct_account": true,
+    "cluster_name_unused": true,
+    "db_name_unused": true,
+    "terraform_download_verified": true,
+    "helm_download_verified": true,
+    "kubectl_download_verified": true,
+    "eks_active": true,
+    "three_ready_nodes": true,
+    "rds_log_group_owned_postgresql": true,
+    "only_rds_log_retention_changes": true,
+    "eks_private_and_restricted_public_api": true,
+    "eks_standard_support_and_logs": true,
+    "managed_nodes_private_subnets": true,
+    "all_addons_active": true,
+    "rds_private_encrypted_backed_up": true,
+    "rds_ingress_only_from_eks_group": true,
+    "ecr_immutable_scanned_encrypted": true,
+    "s3_versioning": true,
+    "s3_encryption": true,
+    "s3_block_public_access": true,
+    "remote_state_infrastructure": true,
+    "remote_state_platform": true,
+    "dynamodb_lock_schema": true,
+    "no_shared_iam_resources_managed": true,
+    "three_worker_root_volumes_recorded": true,
+    "rds_log_groups_managed_retention": true,
+    "infrastructure_no_changes": true,
+    "platform_no_changes": true
+  },
+  "cleanup": {
+    "platform_state_empty": true,
+    "all_pvc_ebs_volumes_deleted_before_eks": true,
+    "infrastructure_state_empty": true,
+    "eks_deleted": true,
+    "rds_deleted": true,
+    "vpc_deleted": true,
+    "nat_deleted": true,
+    "ecr_deleted": true,
+    "elastic_ips_released": true,
+    "worker_root_volumes_deleted": true,
+    "eks_cloudwatch_log_group_deleted": true,
+    "rds_cloudwatch_log_groups_deleted": true,
+    "bootstrap_state_empty": true,
+    "s3_backend_deleted": true,
+    "dynamodb_backend_deleted": true,
+    "database_master_secret_inactive": true,
+    "no_manual_rds_snapshots": true,
+    "no_retained_rds_automated_backups": true,
+    "shared_iam_roles_preserved": true
+  },
+  "success": true,
+  "stage": "CLEANUP_COMPLETE",
+  "client_cidrs": [
+    "44.249.17.237/32"
+  ],
+  "bootstrap_resources": 6,
+  "infrastructure_resources": 36,
+  "outputs": {
+    "aws_region": "us-west-2",
+    "cluster_name": "final-project",
+    "database": {
+      "endpoint": "final-project-db.c1g2myu22g4l.us-west-2.rds.amazonaws.com",
+      "engine": "postgres",
+      "name": "djangoappdb",
+      "port": 5432,
+      "secret_arn": "arn:aws:secretsmanager:us-west-2:703697786238:secret:rds!db-40393235-34b7-4a4f-8075-7f116762cf54-79wb63"
+    },
+    "ecr_repository_url": "703697786238.dkr.ecr.us-west-2.amazonaws.com/final-project-django",
+    "jenkins_agent_role_arn": "",
+    "vpc_id": "vpc-05062c033c6db8cd9"
+  },
+  "infra_ready": true,
+  "platform_resources": 5,
+  "platform_ready": true,
+  "first_cycle_complete": true,
+  "validated_source_commit": "20dbbfd94144fbd04c15703119319e9112202196",
+  "rds_log_groups_managed": true,
+  "second_cycle_complete": true,
+  "aws_security": {
+    "cluster_name": "final-project",
+    "cluster_version": "1.35",
+    "nodegroup_scaling": {
+      "minSize": 2,
+      "maxSize": 6,
+      "desiredSize": 3
+    },
+    "addons": {
+      "aws-ebs-csi-driver": "ACTIVE",
+      "coredns": "ACTIVE",
+      "eks-pod-identity-agent": "ACTIVE",
+      "kube-proxy": "ACTIVE",
+      "metrics-server": "ACTIVE",
+      "vpc-cni": "ACTIVE"
+    },
+    "rds": {
+      "DBInstanceIdentifier": "final-project-db",
+      "DBInstanceStatus": "available",
+      "Engine": "postgres",
+      "EngineVersion": "18.3",
+      "DBInstanceClass": "db.t4g.micro",
+      "PubliclyAccessible": false,
+      "StorageEncrypted": true,
+      "BackupRetentionPeriod": 7,
+      "MultiAZ": false
+    },
+    "rds_security_group": "sg-0279140f8c8fffdd5",
+    "database_ingress": [
+      {
+        "IpProtocol": "tcp",
+        "FromPort": 5432,
+        "ToPort": 5432,
+        "UserIdGroupPairs": [
+          {
+            "Description": "Application security group",
+            "UserId": "703697786238",
+            "GroupId": "sg-06eb5558ee9e0fb4c"
+          }
+        ],
+        "IpRanges": [],
+        "Ipv6Ranges": [],
+        "PrefixListIds": []
+      }
+    ],
+    "ecr_url": "703697786238.dkr.ecr.us-west-2.amazonaws.com/final-project-django",
+    "state_bucket": "dezzlly-final-project-state-703697786238-us-west-2",
+    "iam_mode": "Pre-existing shared EKS/node/EBS roles; short-lived ECR token fallback; shared roles unchanged"
+  },
+  "elastic_ip_ids": [
+    "eipalloc-06ca4f401b54dc6f1"
+  ],
+  "worker_root_volumes": [
+    "vol-09276c31503e7f60c",
+    "vol-046e8ebb5998e397b",
+    "vol-0a0245f249856c74d"
+  ],
+  "rds_log_group_names": [
+    "/aws/rds/instance/final-project-db/postgresql",
+    "/aws/rds/instance/final-project-db/upgrade"
+  ],
+  "audit_complete": true,
+  "persistent_volume_ids": [
+    "vol-0cf55e88ba57ac7e6",
+    "vol-067cace2f5eb8ea4b",
+    "vol-0c77d7298af0c69cb",
+    "vol-0aafc3883bddae497"
+  ],
+  "platform_destroy_count": 5,
+  "infrastructure_destroy_count": 38,
+  "bootstrap_destroy_count": 6,
+  "cleanup_finished_utc": "2026-12-21T06:31:55.014624+00:00",
+  "managed_secret_state": "deleted",
+  "post_cleanup_verified_utc": "2026-12-21T06:32:22.119396+00:00",
+  "cleanup_note": "Prometheus/Alertmanager status-cleanup finalizers were completed after the operator had stopped; the runbook now deletes these CRs while the operator is running."
+}

@@ -3,9 +3,9 @@
 Автор: **Осипенко**. Гілка: [`final-project`](https://github.com/dezzlly/linux-administration-homework/tree/final-project).
 Архів: `final_DevOps_Осипенко.zip`.
 
-**Статус:** код перевірено локально; поточний фінальний стенд AWS ще не розгорнуто,
-оскільки авторизація AWS недійсна. Див. [VERIFICATION.md](VERIFICATION.md).
-Наведені нижче команди — інструкція відтворення, а не протокол виконаного AWS apply.
+**Статус:** реально розгорнуто й перевірено в AWS 21.12.2026, після демонстрації
+стенд повністю видалено. Підтверджено CI/CD, RDS, Prometheus/Grafana та HPA 2 → 6 → 2.
+Докази й навчальний IAM-режим: [VERIFICATION.md](VERIFICATION.md).
 
 ## Архітектура
 
@@ -35,7 +35,8 @@ kube-proxy. Pod Identity надає Jenkins право push лише до сво
 керування томами. Control-plane logs мають retention 7 днів і керуються Terraform.
 
 RDS або Aurora PostgreSQL: encrypted storage, Secrets Manager для master password,
-backup retention 7 днів. Django працює під окремим `djangoapp` без superuser/CREATEDB;
+backup retention 7 днів. CloudWatch log groups також керуються Terraform з retention
+7 днів та видаляються після бази. Django працює під окремим `djangoapp` без superuser/CREATEDB;
 SQL-міграції належать цьому користувачу. DB-з'єднання використовують TLS (`require`).
 Для production додайте перевірку сертифіката `verify-full` із RDS CA bundle.
 Master password не потрапляє в Terraform state: оператор зчитує його лише для
@@ -221,7 +222,8 @@ kubectl port-forward svc/notes-django-app 8082:80 -n final-project
 4. У `final-gitops` зміниться **лише image repository/tag** у
    `Project/charts/django-app/values.yaml`. Tag: `<source SHA12>-<build number>`.
 5. Argo CD Application **django-notes** має перейти у **Synced / Healthy**.
-   Перший стан `awaiting-ci` до першої успішної збірки очікувано не має ECR image.
+   До першої успішної збірки в новому ECR GitOps tag або placeholder `awaiting-ci`
+   може ще не мати образу; нова збірка опублікує image та оновить tag.
 6. Перевірте фактичний image та доступність форми:
 
 ```bash
@@ -324,6 +326,8 @@ protection увімкнено, спочатку змініть його на fal
 
 ```bash
 kubectl -n argocd delete application django-notes --wait=true --timeout=300s
+kubectl -n monitoring delete prometheus monitoring-kube-prometheus-prometheus --ignore-not-found --wait=true --timeout=300s
+kubectl -n monitoring delete alertmanager monitoring-kube-prometheus-alertmanager --ignore-not-found --wait=true --timeout=300s
 terraform -chdir=platform destroy
 kubectl delete namespace final-project jenkins argocd monitoring --ignore-not-found --wait=true --timeout=300s
 kubectl get pv
@@ -332,6 +336,8 @@ terraform -chdir=bootstrap destroy -var="aws_region=us-west-2"
 ```
 
 Порядок важливий: **platform → AWS infrastructure → backend**.
+Prometheus та Alertmanager CR спочатку видаляються при працюючому операторі:
+він має зняти `monitoring.coreos.com/status-cleanup` до Helm uninstall.
 Після namespace deletion переконайтеся, що gp3 PV із policy Delete і відповідні
 EBS volumes видалено, **перш ніж** знищувати EKS/EBS CSI. Якщо volume ще terminating,
 зачекайте завершення або виправте помилку CSI; не видаляйте довільні диски account.
@@ -363,5 +369,5 @@ docker compose -p final-devops -f Project/Django/docker-compose.yaml down --volu
 
 До LMS додайте посилання на `final-project` і ZIP `final_DevOps_Осипенко.zip`.
 Не додавайте `.terraform`, AWS/GitHub credentials, tfvars, states/plans, `.env`
-або скриншоти з паролями. Без реального AWS запуску та демонстраційних доказів
-критерії розгортання/CI/CD/моніторингу ще не підтверджені.
+або скриншоти з паролями. Результати реального AWS запуску та демонстраційні докази
+додано у VERIFICATION.md та evidence/.

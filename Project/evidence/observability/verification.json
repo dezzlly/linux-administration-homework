@@ -1,0 +1,430 @@
+{
+  "started_utc": "2026-12-21T06:05:10.517742+00:00",
+  "checks": {
+    "django_prometheus_targets_up": true,
+    "django_metrics_contain_real_requests": true,
+    "node_exporter_and_kubelet_metrics": true,
+    "grafana_database_healthy": true,
+    "grafana_django_dashboard_loaded": true,
+    "grafana_queries_prometheus": true,
+    "argocd_tls_port_forward_verified": true,
+    "django_uses_nonadmin_rds_user_with_tls": true,
+    "all_four_gp3_pvcs_bound": true
+  },
+  "prometheus_up": [
+    {
+      "metric": {
+        "__name__": "up",
+        "container": "nginx",
+        "endpoint": "http",
+        "instance": "10.90.4.195:8080",
+        "job": "notes-django-app",
+        "namespace": "final-project",
+        "pod": "notes-django-app-7b68ff8d4f-gt6s6",
+        "service": "notes-django-app"
+      },
+      "value": [
+        1797833113.536,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "container": "nginx",
+        "endpoint": "http",
+        "instance": "10.90.6.195:8080",
+        "job": "notes-django-app",
+        "namespace": "final-project",
+        "pod": "notes-django-app-7b68ff8d4f-59tlt",
+        "service": "notes-django-app"
+      },
+      "value": [
+        1797833113.536,
+        "1"
+      ]
+    }
+  ],
+  "request_counter": [
+    {
+      "metric": {},
+      "value": [
+        1797833113.549,
+        "210"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "health": "up",
+      "labels": {
+        "container": "nginx",
+        "endpoint": "http",
+        "instance": "10.90.6.195:8080",
+        "job": "notes-django-app",
+        "namespace": "final-project",
+        "pod": "notes-django-app-7b68ff8d4f-59tlt",
+        "service": "notes-django-app"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "nginx",
+        "endpoint": "http",
+        "instance": "10.90.4.195:8080",
+        "job": "notes-django-app",
+        "namespace": "final-project",
+        "pod": "notes-django-app-7b68ff8d4f-gt6s6",
+        "service": "notes-django-app"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "grafana",
+        "endpoint": "http-web",
+        "instance": "10.90.4.49:3000",
+        "job": "grafana",
+        "namespace": "monitoring",
+        "pod": "grafana-7597977586-ndnbp",
+        "service": "grafana"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "alertmanager",
+        "endpoint": "http-web",
+        "instance": "10.90.6.158:9093",
+        "job": "monitoring-kube-prometheus-alertmanager",
+        "namespace": "monitoring",
+        "pod": "alertmanager-monitoring-kube-prometheus-alertmanager-0",
+        "service": "monitoring-kube-prometheus-alertmanager"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "config-reloader",
+        "endpoint": "reloader-web",
+        "instance": "10.90.6.158:8080",
+        "job": "monitoring-kube-prometheus-alertmanager",
+        "namespace": "monitoring",
+        "pod": "alertmanager-monitoring-kube-prometheus-alertmanager-0",
+        "service": "monitoring-kube-prometheus-alertmanager"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https",
+        "instance": "10.90.4.216:443",
+        "job": "apiserver",
+        "namespace": "default",
+        "service": "kubernetes"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https",
+        "instance": "10.90.6.34:443",
+        "job": "apiserver",
+        "namespace": "default",
+        "service": "kubernetes"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "coredns",
+        "endpoint": "http-metrics",
+        "instance": "10.90.4.157:9153",
+        "job": "coredns",
+        "namespace": "kube-system",
+        "pod": "coredns-6d584bcfd6-fqgzx",
+        "service": "monitoring-kube-prometheus-coredns"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "coredns",
+        "endpoint": "http-metrics",
+        "instance": "10.90.6.223:9153",
+        "job": "coredns",
+        "namespace": "kube-system",
+        "pod": "coredns-6d584bcfd6-rffpj",
+        "service": "monitoring-kube-prometheus-coredns"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https-metrics",
+        "instance": "10.90.4.35:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics",
+        "namespace": "kube-system",
+        "node": "ip-10-90-4-35.us-west-2.compute.internal",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https-metrics",
+        "instance": "10.90.5.238:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics",
+        "namespace": "kube-system",
+        "node": "ip-10-90-5-238.us-west-2.compute.internal",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https-metrics",
+        "instance": "10.90.6.4:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics",
+        "namespace": "kube-system",
+        "node": "ip-10-90-6-4.us-west-2.compute.internal",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https-metrics",
+        "instance": "10.90.4.35:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics/cadvisor",
+        "namespace": "kube-system",
+        "node": "ip-10-90-4-35.us-west-2.compute.internal",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https-metrics",
+        "instance": "10.90.5.238:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics/cadvisor",
+        "namespace": "kube-system",
+        "node": "ip-10-90-5-238.us-west-2.compute.internal",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https-metrics",
+        "instance": "10.90.6.4:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics/cadvisor",
+        "namespace": "kube-system",
+        "node": "ip-10-90-6-4.us-west-2.compute.internal",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https-metrics",
+        "instance": "10.90.4.35:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics/probes",
+        "namespace": "kube-system",
+        "node": "ip-10-90-4-35.us-west-2.compute.internal",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https-metrics",
+        "instance": "10.90.5.238:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics/probes",
+        "namespace": "kube-system",
+        "node": "ip-10-90-5-238.us-west-2.compute.internal",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "endpoint": "https-metrics",
+        "instance": "10.90.6.4:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics/probes",
+        "namespace": "kube-system",
+        "node": "ip-10-90-6-4.us-west-2.compute.internal",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "kube-prometheus-stack",
+        "endpoint": "https",
+        "instance": "10.90.6.238:10250",
+        "job": "monitoring-kube-prometheus-operator",
+        "namespace": "monitoring",
+        "pod": "monitoring-kube-prometheus-operator-78566d785c-7kzmj",
+        "service": "monitoring-kube-prometheus-operator"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "prometheus",
+        "endpoint": "http-web",
+        "instance": "10.90.6.53:9090",
+        "job": "monitoring-kube-prometheus-prometheus",
+        "namespace": "monitoring",
+        "pod": "prometheus-monitoring-kube-prometheus-prometheus-0",
+        "service": "monitoring-kube-prometheus-prometheus"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "config-reloader",
+        "endpoint": "reloader-web",
+        "instance": "10.90.6.53:8080",
+        "job": "monitoring-kube-prometheus-prometheus",
+        "namespace": "monitoring",
+        "pod": "prometheus-monitoring-kube-prometheus-prometheus-0",
+        "service": "monitoring-kube-prometheus-prometheus"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "kube-state-metrics",
+        "endpoint": "http",
+        "instance": "10.90.6.245:8080",
+        "job": "kube-state-metrics",
+        "namespace": "monitoring",
+        "pod": "monitoring-kube-state-metrics-b896d647c-z2q7n",
+        "service": "monitoring-kube-state-metrics"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "node-exporter",
+        "endpoint": "http-metrics",
+        "instance": "10.90.4.35:9100",
+        "job": "node-exporter",
+        "namespace": "monitoring",
+        "pod": "monitoring-prometheus-node-exporter-sj2f5",
+        "service": "monitoring-prometheus-node-exporter"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "node-exporter",
+        "endpoint": "http-metrics",
+        "instance": "10.90.5.238:9100",
+        "job": "node-exporter",
+        "namespace": "monitoring",
+        "pod": "monitoring-prometheus-node-exporter-f2bfr",
+        "service": "monitoring-prometheus-node-exporter"
+      },
+      "lastError": ""
+    },
+    {
+      "health": "up",
+      "labels": {
+        "container": "node-exporter",
+        "endpoint": "http-metrics",
+        "instance": "10.90.6.4:9100",
+        "job": "node-exporter",
+        "namespace": "monitoring",
+        "pod": "monitoring-prometheus-node-exporter-m9r4q",
+        "service": "monitoring-prometheus-node-exporter"
+      },
+      "lastError": ""
+    }
+  ],
+  "grafana": {
+    "health": {
+      "database": "ok",
+      "version": "13.4.0",
+      "commit": "e360c799eda31299e1a21c9c4054af28750ded35"
+    },
+    "dashboard_uid": "django-final",
+    "datasource_health": {
+      "details": {
+        "application": "Prometheus",
+        "features": {
+          "rulerApiEnabled": false
+        }
+      },
+      "message": "Successfully queried the Prometheus API.",
+      "status": "OK"
+    }
+  },
+  "database_connection": {
+    "user": "djangoapp",
+    "tls": true
+  },
+  "persistent_volumes": [
+    {
+      "namespace": "jenkins",
+      "claim": "jenkins",
+      "volume": "vol-0cf55e88ba57ac7e6",
+      "reclaim_policy": "Delete"
+    },
+    {
+      "namespace": "monitoring",
+      "claim": "alertmanager-monitoring-kube-prometheus-alertmanager-db-alertmanager-monitoring-kube-prometheus-alertmanager-0",
+      "volume": "vol-067cace2f5eb8ea4b",
+      "reclaim_policy": "Delete"
+    },
+    {
+      "namespace": "monitoring",
+      "claim": "grafana",
+      "volume": "vol-0c77d7298af0c69cb",
+      "reclaim_policy": "Delete"
+    },
+    {
+      "namespace": "monitoring",
+      "claim": "prometheus-monitoring-kube-prometheus-prometheus-db-prometheus-monitoring-kube-prometheus-prometheus-0",
+      "volume": "vol-0aafc3883bddae497",
+      "reclaim_policy": "Delete"
+    }
+  ],
+  "success": true,
+  "finished_utc": "2026-12-21T06:05:25.491224+00:00"
+}

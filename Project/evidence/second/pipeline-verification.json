@@ -1,0 +1,236 @@
+{
+  "started_utc": "2026-12-21T06:09:39.430481+00:00",
+  "checks": {
+    "jenkins_success": true,
+    "triggered_by_scm_polling": true,
+    "argocd_automatic_synced_healthy": true,
+    "deployed_image_matches_ecr_digest": true,
+    "deployment_available": true,
+    "port_forward_django_rds_csrf_static_smoke": true,
+    "jenkins_gp3_pvc_bound": true
+  },
+  "build": {
+    "number": 4,
+    "result": "SUCCESS",
+    "duration": 64968,
+    "timestamp": 1797833348945,
+    "url": "http://jenkins:8080/job/django-cicd/4/",
+    "actions": [
+      {
+        "_class": "hudson.model.CauseAction",
+        "causes": [
+          {
+            "_class": "hudson.triggers.SCMTrigger$SCMTriggerCause",
+            "shortDescription": "Started by an SCM change"
+          }
+        ]
+      }
+    ]
+  },
+  "image_digest": "sha256:f9a2a18c2813f075b3625123375a1d46ea5a3d4891396ef00ae433ff1da67a51",
+  "gitops_commit": "103f307adfc9d6a11ffeebb68ccd7821033dcc17",
+  "argocd": {
+    "sync": {
+      "comparedTo": {
+        "destination": {
+          "namespace": "final-project",
+          "server": "https://kubernetes.default.svc"
+        },
+        "ignoreDifferences": [
+          {
+            "group": "apps",
+            "jsonPointers": [
+              "/spec/replicas"
+            ],
+            "kind": "Deployment"
+          }
+        ],
+        "source": {
+          "helm": {
+            "releaseName": "notes",
+            "valuesObject": {
+              "config": {
+                "POSTGRES_HOST": "final-project-db.c1g2myu22g4l.us-west-2.rds.amazonaws.com"
+              },
+              "image": {
+                "repository": "703697786238.dkr.ecr.us-west-2.amazonaws.com/final-project-django"
+              }
+            }
+          },
+          "path": "Project/charts/django-app",
+          "repoURL": "https://github.com/dezzlly/linux-administration-homework.git",
+          "targetRevision": "final-gitops"
+        }
+      },
+      "revision": "103f307adfc9d6a11ffeebb68ccd7821033dcc17",
+      "status": "Synced"
+    },
+    "health": {
+      "lastTransitionTime": "2026-12-21T06:12:36Z",
+      "status": "Healthy"
+    },
+    "operationState": {
+      "finishedAt": "2026-12-21T06:12:04Z",
+      "message": "successfully synced (all tasks run)",
+      "operation": {
+        "initiatedBy": {
+          "automated": true
+        },
+        "retry": {
+          "backoff": {
+            "duration": "5s",
+            "factor": 2,
+            "maxDuration": "3m"
+          },
+          "limit": 5
+        },
+        "sync": {
+          "prune": true,
+          "revision": "103f307adfc9d6a11ffeebb68ccd7821033dcc17",
+          "source": {
+            "helm": {
+              "releaseName": "notes",
+              "valuesObject": {
+                "config": {
+                  "POSTGRES_HOST": "final-project-db.c1g2myu22g4l.us-west-2.rds.amazonaws.com"
+                },
+                "image": {
+                  "repository": "703697786238.dkr.ecr.us-west-2.amazonaws.com/final-project-django"
+                }
+              }
+            },
+            "path": "Project/charts/django-app",
+            "repoURL": "https://github.com/dezzlly/linux-administration-homework.git",
+            "targetRevision": "final-gitops"
+          },
+          "syncOptions": [
+            "CreateNamespace=true",
+            "RespectIgnoreDifferences=true"
+          ]
+        }
+      },
+      "phase": "Succeeded",
+      "startedAt": "2026-12-21T06:12:02Z",
+      "syncResult": {
+        "resources": [
+          {
+            "group": "",
+            "hookPhase": "Running",
+            "kind": "ConfigMap",
+            "message": "configmap/notes-django-app unchanged",
+            "name": "notes-django-app",
+            "namespace": "final-project",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "",
+            "hookPhase": "Running",
+            "kind": "ConfigMap",
+            "message": "configmap/notes-django-app-nginx unchanged",
+            "name": "notes-django-app-nginx",
+            "namespace": "final-project",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "",
+            "hookPhase": "Running",
+            "kind": "ConfigMap",
+            "message": "configmap/notes-django-app-dashboard unchanged",
+            "name": "notes-django-app-dashboard",
+            "namespace": "final-project",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "",
+            "hookPhase": "Running",
+            "kind": "Service",
+            "message": "service/notes-django-app unchanged",
+            "name": "notes-django-app",
+            "namespace": "final-project",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "apps",
+            "hookPhase": "Running",
+            "images": [
+              "703697786238.dkr.ecr.us-west-2.amazonaws.com/final-project-django:20dbbfd94144-4",
+              "nginx:stable-alpine"
+            ],
+            "kind": "Deployment",
+            "message": "deployment.apps/notes-django-app configured",
+            "name": "notes-django-app",
+            "namespace": "final-project",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "autoscaling",
+            "hookPhase": "Running",
+            "kind": "HorizontalPodAutoscaler",
+            "message": "horizontalpodautoscaler.autoscaling/notes-django-app unchanged",
+            "name": "notes-django-app",
+            "namespace": "final-project",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v2"
+          },
+          {
+            "group": "monitoring.coreos.com",
+            "hookPhase": "Running",
+            "kind": "ServiceMonitor",
+            "message": "servicemonitor.monitoring.coreos.com/notes-django-app unchanged",
+            "name": "notes-django-app",
+            "namespace": "final-project",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          }
+        ],
+        "revision": "103f307adfc9d6a11ffeebb68ccd7821033dcc17",
+        "source": {
+          "helm": {
+            "releaseName": "notes",
+            "valuesObject": {
+              "config": {
+                "POSTGRES_HOST": "final-project-db.c1g2myu22g4l.us-west-2.rds.amazonaws.com"
+              },
+              "image": {
+                "repository": "703697786238.dkr.ecr.us-west-2.amazonaws.com/final-project-django"
+              }
+            }
+          },
+          "path": "Project/charts/django-app",
+          "repoURL": "https://github.com/dezzlly/linux-administration-homework.git",
+          "targetRevision": "final-gitops"
+        }
+      }
+    }
+  },
+  "deployed_image": "703697786238.dkr.ecr.us-west-2.amazonaws.com/final-project-django:20dbbfd94144-4",
+  "ecr_image": {
+    "registryId": "703697786238",
+    "repositoryName": "final-project-django",
+    "imageDigest": "sha256:f9a2a18c2813f075b3625123375a1d46ea5a3d4891396ef00ae433ff1da67a51",
+    "imageTags": [
+      "20dbbfd94144-4"
+    ],
+    "imageSizeInBytes": 60170115,
+    "imagePushedAt": "2026-12-21T06:10:08.704000+00:00",
+    "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+    "artifactMediaType": "application/vnd.oci.image.config.v1+json",
+    "imageStatus": "ACTIVE"
+  },
+  "access": "ClusterIP via kubectl port-forward",
+  "jenkins_ebs_volume": "vol-0cf55e88ba57ac7e6",
+  "success": true,
+  "finished_utc": "2026-12-21T06:12:55.997089+00:00"
+}

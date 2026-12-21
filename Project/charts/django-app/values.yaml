@@ -1,7 +1,7 @@
 replicaCount: 2
 image:
   repository: "703697786238.dkr.ecr.us-west-2.amazonaws.com/final-project-django"
-  tag: "8b04f9772192-1"
+  tag: "8b04f9772192-2"
   pullPolicy: IfNotPresent
 service:
   type: ClusterIP

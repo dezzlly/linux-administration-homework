@@ -1,7 +1,7 @@
 replicaCount: 2
 image:
-  repository: "example.invalid/final-project-django" # terraform output -raw ecr_repository_url
-  tag: "awaiting-ci" # unique immutable tag, for example the Git commit
+  repository: "703697786238.dkr.ecr.us-west-2.amazonaws.com/final-project-django"
+  tag: "8b04f9772192-1"
   pullPolicy: IfNotPresent
 service:
   type: ClusterIP
